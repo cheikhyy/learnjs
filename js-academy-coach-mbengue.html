@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Academy — Coach Mbengue</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090e;
+  --s1: #0e1018;
+  --s2: #141620;
+  --s3: #1a1d2e;
+  --border: #252840;
+  --border2: #303560;
+  --js: #f7df1e;
+  --js2: #e6c800;
+  --cyan: #22d3ee;
+  --green: #4ade80;
+  --red: #f87171;
+  --purple: #a78bfa;
+  --orange: #fb923c;
+  --pink: #f472b6;
+  --text: #e2e8f8;
+  --muted: #6b7280;
+  --muted2: #374151;
+  --mono: 'JetBrains Mono', monospace;
+  --head: 'Bebas Neue', sans-serif;
+  --body: 'Plus Jakarta Sans', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BG EFFECTS */
+.bg-glow{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(80px);
+  pointer-events:none;
+  z-index:0;
+}
+.glow1{top:-100px;left:-100px;width:500px;height:500px;background:rgba(247,223,30,0.04);}
+.glow2{bottom:-100px;right:-100px;width:600px;height:600px;background:rgba(34,211,238,0.03);}
+.glow3{top:40%;left:40%;width:300px;height:300px;background:rgba(167,139,250,0.03);}
+
+.app{position:relative;z-index:1;}
+
+/* ===== HEADER ===== */
+header{
+  height:56px;
+  padding:0 28px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:rgba(8,9,14,0.96);
+  backdrop-filter:blur(16px);
+  position:sticky;
+  top:0;
+  z-index:500;
+}
+
+.logo{
+  font-family:var(--head);
+  font-size:1.4rem;
+  letter-spacing:1px;
+  color:var(--js);
+  text-shadow:0 0 20px rgba(247,223,30,0.4);
+  white-space:nowrap;
+}
+
+.logo span{color:var(--text);opacity:0.5;}
+
+.hbar{
+  flex:1;
+  max-width:320px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.hbar-track{height:3px;background:var(--border);border-radius:99px;overflow:hidden;}
+.hbar-fill{height:100%;background:linear-gradient(90deg,var(--js),var(--cyan));border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1);width:0;}
+.hbar-info{display:flex;justify-content:space-between;font-family:var(--mono);font-size:0.58rem;color:var(--muted);}
+
+.h-xp{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:var(--s2);
+  border:1px solid var(--border);
+  padding:5px 12px;
+  border-radius:6px;
+  font-family:var(--mono);
+  font-size:0.72rem;
+}
+
+.xp-num{color:var(--js);font-weight:700;}
+
+/* ===== LAYOUT ===== */
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 56px);}
+
+/* ===== SIDEBAR ===== */
+.sb{
+  background:var(--s1);
+  border-right:1px solid var(--border);
+  padding:16px 10px;
+  position:sticky;
+  top:56px;
+  height:calc(100vh - 56px);
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.sb-title{
+  font-family:var(--mono);
+  font-size:0.58rem;
+  letter-spacing:2px;
+  color:var(--muted2);
+  text-transform:uppercase;
+  padding:8px 10px 4px;
+}
+
+.ni{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 10px;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:0.8rem;
+  color:var(--muted);
+  border:1px solid transparent;
+  transition:all .15s;
+  position:relative;
+}
+
+.ni:hover{background:var(--s2);color:var(--text);}
+
+.ni.active{
+  background:rgba(247,223,30,0.08);
+  border-color:rgba(247,223,30,0.2);
+  color:var(--js);
+  font-weight:600;
+}
+
+.ni.done{color:var(--green);}
+
+.ni-icon{width:16px;text-align:center;font-size:0.85rem;flex-shrink:0;}
+.ni-check{margin-left:auto;color:var(--green);font-size:0.7rem;}
+
+.ni-lv{
+  margin-left:auto;
+  font-family:var(--mono);
+  font-size:0.58rem;
+  background:var(--border);
+  padding:2px 6px;
+  border-radius:3px;
+  color:var(--muted);
+}
+
+/* ===== MAIN ===== */
+.main{padding:40px 52px 80px;max-width:960px;}
+
+/* ===== SECTIONS ===== */
+.sec{display:none;}
+.sec.active{display:block;animation:fadeUp .4s ease;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== LESSON HEADER ===== */
+.lv-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--mono);
+  font-size:0.62rem;
+  color:var(--js);
+  border:1px solid rgba(247,223,30,0.25);
+  background:rgba(247,223,30,0.06);
+  padding:4px 12px;
+  border-radius:99px;
+  margin-bottom:14px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.lv-dot{width:6px;height:6px;background:var(--js);border-radius:50%;box-shadow:0 0 6px var(--js);}
+
+.lh1{
+  font-family:var(--head);
+  font-size:3rem;
+  line-height:1.05;
+  margin-bottom:12px;
+  letter-spacing:1px;
+}
+
+.lh1 .hl{
+  -webkit-text-stroke:2px var(--js);
+  color:transparent;
+}
+
+.lintro{
+  font-size:.96rem;
+  color:var(--muted);
+  line-height:1.8;
+  max-width:640px;
+  margin-bottom:28px;
+}
+
+/* ===== WHY BOX ===== */
+.why{
+  background:linear-gradient(135deg,rgba(247,223,30,0.06),rgba(34,211,238,0.03));
+  border:1px solid rgba(247,223,30,0.15);
+  border-left:3px solid var(--js);
+  border-radius:0 10px 10px 0;
+  padding:16px 20px;
+  margin:18px 0;
+  display:flex;
+  gap:14px;
+}
+
+.why-icon{font-size:1.5rem;flex-shrink:0;}
+.why-title{font-family:var(--body);font-weight:700;font-size:0.82rem;color:var(--js);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.why-text{font-size:0.83rem;color:#b8a840;line-height:1.65;}
+
+/* ===== CONCEPT BOX ===== */
+.concept{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px 20px;
+  margin:14px 0;
+}
+
+.concept-title{
+  font-family:var(--mono);
+  font-size:0.7rem;
+  color:var(--cyan);
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.concept-title::before{content:'';width:4px;height:4px;background:var(--cyan);border-radius:50%;}
+
+/* ===== CARDS ===== */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;}
+.card3{grid-template-columns:1fr 1fr 1fr;}
+
+.cd{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:16px;
+  transition:border-color .2s;
+}
+.cd:hover{border-color:var(--border2);}
+.cd h4{font-weight:700;font-size:0.85rem;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.cd p{font-size:0.8rem;color:var(--muted);line-height:1.6;}
+.cd code{font-family:var(--mono);font-size:0.77rem;color:var(--cyan);}
+
+/* ===== CALLOUT ===== */
+.cl{
+  border-radius:8px;
+  padding:13px 16px;
+  margin:14px 0;
+  font-size:0.82rem;
+  line-height:1.65;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.cl-js{background:rgba(247,223,30,0.06);border:1px solid rgba(247,223,30,0.2);color:#d4bc1a;}
+.cl-ok{background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.2);color:#4ade80;}
+.cl-info{background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.2);color:#67e8f9;}
+.cl-warn{background:rgba(251,146,60,0.06);border:1px solid rgba(251,146,60,0.2);color:#fb923c;}
+.cl-err{background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.2);color:#f87171;}
+.cl-ico{font-size:1rem;flex-shrink:0;margin-top:1px;}
+
+/* ===== EDITOR ===== */
+.ez{
+  background:var(--s2);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  overflow:hidden;
+  margin:20px 0;
+  box-shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+
+.ez-head{
+  background:var(--s1);
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid var(--border);
+}
+
+.ez-dots{display:flex;gap:5px;}
+.dot{width:11px;height:11px;border-radius:50%;}
+.dr{background:#ff5f57;}.dy{background:#febc2e;}.dg{background:#28c840;}
+
+.ez-label{font-family:var(--mono);font-size:0.63rem;color:var(--muted);flex:1;letter-spacing:.5px;}
+.ez-hint{font-family:var(--mono);font-size:0.6rem;color:var(--muted2);}
+
+.run{
+  background:var(--js);
+  color:#000;
+  font-family:var(--mono);
+  font-size:0.7rem;
+  font-weight:700;
+  padding:5px 14px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  transition:all .15s;
+  display:flex;align-items:center;gap:5px;
+}
+.run:hover{background:var(--js2);box-shadow:0 0 16px rgba(247,223,30,.4);}
+
+.ez-body{display:flex;min-height:160px;}
+
+.cta{
+  flex:1;
+  background:transparent;
+  border:none;
+  padding:16px 18px;
+  font-family:var(--mono);
+  font-size:0.8rem;
+  color:#79c0ff;
+  outline:none;
+  resize:none;
+  line-height:1.75;
+  tab-size:2;
+}
+
+.op{
+  width:270px;
+  flex-shrink:0;
+  border-left:1px solid var(--border);
+  padding:16px 14px;
+  font-family:var(--mono);
+  font-size:0.76rem;
+  line-height:1.8;
+  color:var(--green);
+  background:rgba(0,0,0,.35);
+  overflow-y:auto;
+}
+
+.op-lbl{font-size:.58rem;color:var(--muted2);letter-spacing:2px;margin-bottom:8px;text-transform:uppercase;}
+.ol{display:flex;gap:4px;margin-bottom:2px;}
+.ol-pre{color:var(--muted2);}
+.ol-err{color:var(--red)!important;}
+.ol-warn{color:var(--orange)!important;}
+
+/* ===== QUIZ ===== */
+.qz{
+  background:var(--s2);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  padding:22px;
+  margin:20px 0;
+}
+
+.qz-q{
+  font-weight:700;
+  font-size:0.93rem;
+  margin-bottom:16px;
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  line-height:1.5;
+}
+
+.qbadge{
+  background:rgba(167,139,250,.12);
+  border:1px solid rgba(167,139,250,.3);
+  color:var(--purple);
+  font-family:var(--mono);
+  font-size:.58rem;
+  padding:3px 8px;
+  border-radius:4px;
+  white-space:nowrap;
+  margin-top:3px;
+  flex-shrink:0;
+}
+
+.qopts{display:flex;flex-direction:column;gap:7px;}
+
+.qo{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:10px 13px;
+  cursor:pointer;
+  font-size:.81rem;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition:all .15s;
+}
+.qo:hover{border-color:var(--purple);background:rgba(167,139,250,.04);}
+.qo.ok{border-color:var(--green);background:rgba(74,222,128,.07);color:var(--green);}
+.qo.nok{border-color:var(--red);background:rgba(248,113,113,.07);color:var(--red);}
+
+.ql{
+  width:24px;height:24px;
+  border-radius:5px;
+  background:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.68rem;flex-shrink:0;
+}
+
+.qfb{margin-top:12px;padding:10px 14px;border-radius:7px;font-size:.81rem;display:none;}
+.qfb.show{display:block;}
+.qfb.ok{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:var(--green);}
+.qfb.nok{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);color:var(--red);}
+
+/* ===== NAV BTNS ===== */
+.navb{
+  display:flex;gap:12px;margin-top:40px;
+  padding-top:20px;border-top:1px solid var(--border);
+  align-items:center;
+}
+
+.b-back{
+  background:var(--s2);border:1px solid var(--border2);
+  color:var(--muted);font-family:var(--body);font-weight:500;
+  padding:10px 22px;border-radius:7px;cursor:pointer;font-size:.83rem;
+  transition:all .15s;
+}
+.b-back:hover{color:var(--text);border-color:var(--muted);}
+
+.b-next{
+  margin-left:auto;
+  background:var(--js);border:none;color:#000;
+  font-family:var(--body);font-weight:700;
+  padding:10px 26px;border-radius:7px;cursor:pointer;font-size:.83rem;
+  transition:all .2s;display:flex;align-items:center;gap:7px;
+}
+.b-next:hover{background:var(--js2);transform:translateY(-2px);box-shadow:0 4px 20px rgba(247,223,30,.35);}
+
+/* ===== STEP LIST ===== */
+.steps{display:flex;flex-direction:column;margin:16px 0;}
+.step{display:flex;gap:14px;padding-bottom:18px;}
+.step:last-child{padding-bottom:0;}
+.sn{
+  width:28px;height:28px;border-radius:7px;
+  background:linear-gradient(135deg,var(--js),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.68rem;font-weight:700;color:#000;flex-shrink:0;
+}
+.sl{flex:1;flex-direction:column;display:flex;align-items:center;}
+.sln{flex:1;width:2px;background:var(--border);margin-top:4px;}
+.sc{padding-top:3px;}
+.sc h5{font-weight:700;font-size:.86rem;margin-bottom:3px;}
+.sc p{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+/* ===== TYPE TABLE ===== */
+.ttable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.78rem;margin:14px 0;}
+.ttable th{background:var(--s1);padding:8px 14px;text-align:left;font-size:.62rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;border:1px solid var(--border);}
+.ttable td{padding:9px 14px;border:1px solid var(--border);background:var(--s2);vertical-align:top;}
+.ttable tr:hover td{background:var(--s3);}
+
+/* ===== INLINE CODE ===== */
+.ic{font-family:var(--mono);font-size:.8rem;color:var(--cyan);background:rgba(34,211,238,.08);padding:1px 5px;border-radius:3px;}
+.ij{color:var(--js);}
+.ig{color:var(--green);}
+.ip{color:var(--purple);}
+.io{color:var(--orange);}
+
+/* ===== SEPARATOR ===== */
+hr.sep{border:none;border-top:1px solid var(--border);margin:32px 0;}
+
+/* ===== KEYWORD PILL ===== */
+.kp{
+  display:inline-block;
+  font-family:var(--mono);font-size:.75rem;font-weight:700;
+  padding:2px 8px;border-radius:4px;margin:0 2px;
+}
+.kp-js{background:rgba(247,223,30,.12);color:var(--js);border:1px solid rgba(247,223,30,.25);}
+.kp-cy{background:rgba(34,211,238,.1);color:var(--cyan);border:1px solid rgba(34,211,238,.2);}
+.kp-gr{background:rgba(74,222,128,.1);color:var(--green);border:1px solid rgba(74,222,128,.2);}
+.kp-pu{background:rgba(167,139,250,.1);color:var(--purple);border:1px solid rgba(167,139,250,.2);}
+.kp-re{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2);}
+
+/* ===== COMPARISON ===== */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+.cmp{background:var(--s2);border-radius:9px;padding:16px;border:1px solid var(--border);}
+.cmp-title{font-weight:700;font-size:.8rem;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+
+/* ===== VISUAL ELEMENTS ===== */
+.scope-box{
+  border:2px dashed var(--border2);
+  border-radius:10px;
+  padding:16px;
+  margin:14px 0;
+  position:relative;
+}
+.scope-label{
+  position:absolute;top:-10px;left:12px;
+  background:var(--bg);padding:0 6px;
+  font-family:var(--mono);font-size:.62rem;color:var(--muted);
+}
+
+/* ===== DOM VIZ ===== */
+.dom-tree{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:10px;padding:20px;margin:16px 0;
+  font-family:var(--mono);font-size:.78rem;line-height:2;
+}
+
+.dom-node{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 4px;border-radius:4px;transition:background .15s;}
+.dom-node:hover{background:rgba(247,223,30,.05);}
+.dom-tag{color:var(--red);}
+.dom-attr{color:var(--green);}
+.dom-txt{color:var(--muted);font-style:italic;}
+.dom-indent{width:20px;flex-shrink:0;}
+.dom-hi{background:rgba(247,223,30,.1)!important;border:1px solid rgba(247,223,30,.2);}
+
+/* ===== LIVE DEMO ===== */
+.ldemo{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  margin:16px 0;
+}
+
+.ldemo-bar{
+  background:var(--s2);
+  padding:8px 14px;
+  font-family:var(--mono);
+  font-size:.63rem;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.ldemo-content{padding:20px;}
+
+/* ===== EVENT VISUALIZER ===== */
+.ev-btn{
+  font-family:var(--body);font-weight:700;font-size:.85rem;
+  padding:10px 20px;border-radius:7px;border:none;cursor:pointer;
+  transition:all .2s;margin:4px;
+}
+
+.ev-log{
+  background:rgba(0,0,0,.4);
+  border-radius:7px;
+  padding:12px;
+  font-family:var(--mono);
+  font-size:.75rem;
+  line-height:1.7;
+  min-height:60px;
+  margin-top:10px;
+  max-height:140px;
+  overflow-y:auto;
+}
+
+/* ===== HERO ===== */
+.hero{text-align:center;padding:50px 20px 60px;}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:2px;
+  color:var(--js);border:1px solid rgba(247,223,30,.25);
+  background:rgba(247,223,30,.05);padding:5px 16px;border-radius:99px;
+  margin-bottom:24px;text-transform:uppercase;
+}
+
+.hero h1{
+  font-family:var(--head);font-size:5rem;line-height:1;
+  margin-bottom:16px;letter-spacing:2px;
+}
+
+.hero h1 .y{color:var(--js);text-shadow:0 0 40px rgba(247,223,30,.5);}
+.hero h1 .w{color:var(--text);}
+
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:520px;margin:0 auto 32px;line-height:1.75;}
+
+.hero-cta{
+  background:var(--js);color:#000;
+  font-family:var(--body);font-weight:800;font-size:1rem;
+  padding:14px 36px;border:none;border-radius:8px;cursor:pointer;
+  transition:all .2s;letter-spacing:.3px;
+}
+.hero-cta:hover{background:var(--js2);transform:translateY(-2px);box-shadow:0 6px 28px rgba(247,223,30,.4);}
+
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:48px;text-align:left;}
+
+.mc{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:9px;padding:16px;cursor:pointer;transition:all .2s;
+}
+.mc:hover{border-color:var(--js);transform:translateY(-2px);}
+.mc-ico{font-size:1.4rem;margin-bottom:8px;}
+.mc-t{font-weight:700;font-size:.82rem;margin-bottom:4px;}
+.mc-d{font-size:.73rem;color:var(--muted);line-height:1.5;}
+.mc-lv{font-family:var(--mono);font-size:.6rem;color:var(--muted2);margin-top:6px;}
+
+/* ===== FINAL ===== */
+.final{text-align:center;padding:50px 20px;}
+.final h2{font-family:var(--head);font-size:3rem;letter-spacing:1px;margin-bottom:14px;color:var(--js);}
+.final p{color:var(--muted);font-size:.94rem;max-width:520px;margin:0 auto 28px;line-height:1.75;}
+
+.badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0;}
+.badge{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;text-align:center;min-width:80px;}
+.badge .be{font-size:1.4rem;margin-bottom:4px;}
+.badge .bt{font-size:.62rem;color:var(--muted);font-family:var(--mono);}
+
+/* ===== COUNTER ANIM ===== */
+@keyframes pop{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+.pop-anim{animation:pop .3s ease;}
+
+/* SCROLL */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+
+@media(max-width:768px){
+  .layout{grid-template-columns:1fr}
+  .sb{display:none}
+  .main{padding:24px 16px 60px}
+  .hero h1{font-size:3rem}
+  .cards,.compare,.modules{grid-template-columns:1fr}
+  .ez-body{flex-direction:column}
+  .op{width:100%;border-left:none;border-top:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+<div class="bg-glow glow3"></div>
+
+<div class="app">
+
+<header>
+  <div class="logo">JS<span>.</span>ACADEMY</div>
+  <div class="hbar">
+    <div class="hbar-track"><div class="hbar-fill" id="hFill"></div></div>
+    <div class="hbar-info">
+      <span id="hMod">Module 0/11</span>
+      <span id="hXp">0 XP</span>
+    </div>
+  </div>
+  <div class="h-xp">⚡ <span class="xp-num" id="xpCount">0</span> XP</div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-title">Parcours complet</div>
+  <div class="ni active" id="nav-0" onclick="goTo(0)"><span class="ni-icon">🏠</span>Accueil<span class="ni-lv">INTRO</span></div>
+
+  <div class="sb-title" style="margin-top:8px">Fondations</div>
+  <div class="ni" id="nav-1" onclick="goTo(1)"><span class="ni-icon">🧠</span>C'est quoi JS ?<span class="ni-lv">LV1</span></div>
+  <div class="ni" id="nav-2" onclick="goTo(2)"><span class="ni-icon">📦</span>Variables & Types<span class="ni-lv">LV1</span></div>
+  <div class="ni" id="nav-3" onclick="goTo(3)"><span class="ni-icon">🧮</span>Opérateurs<span class="ni-lv">LV1</span></div>
+  <div class="ni" id="nav-4" onclick="goTo(4)"><span class="ni-icon">🔀</span>Conditions<span class="ni-lv">LV2</span></div>
+
+  <div class="sb-title" style="margin-top:8px">Intermédiaire</div>
+  <div class="ni" id="nav-5" onclick="goTo(5)"><span class="ni-icon">🔁</span>Boucles<span class="ni-lv">LV2</span></div>
+  <div class="ni" id="nav-6" onclick="goTo(6)"><span class="ni-icon">🔧</span>Fonctions<span class="ni-lv">LV2</span></div>
+  <div class="ni" id="nav-7" onclick="goTo(7)"><span class="ni-icon">📋</span>Tableaux<span class="ni-lv">LV3</span></div>
+  <div class="ni" id="nav-8" onclick="goTo(8)"><span class="ni-icon">🗂️</span>Objets<span class="ni-lv">LV3</span></div>
+
+  <div class="sb-title" style="margin-top:8px">DOM & Projet</div>
+  <div class="ni" id="nav-9" onclick="goTo(9)"><span class="ni-icon">🌐</span>DOM & HTML Live<span class="ni-lv">LV4</span></div>
+  <div class="ni" id="nav-10" onclick="goTo(10)"><span class="ni-icon">🎯</span>Événements<span class="ni-lv">LV4</span></div>
+  <div class="ni" id="nav-11" onclick="goTo(11)"><span class="ni-icon">🏆</span>Projet Final<span class="ni-lv">LV5</span></div>
+</aside>
+
+<main class="main">
+
+<!-- ============================================================ -->
+<!-- SEC 0: HERO -->
+<!-- ============================================================ -->
+<div class="sec active" id="sec-0">
+  <div class="hero">
+    <div class="hero-tag"><div style="width:6px;height:6px;background:var(--js);border-radius:50%;box-shadow:0 0 6px var(--js)"></div> COACH MBENGUE · GOMYCODE DAKAR</div>
+    <h1><span class="y">Java</span><span class="w">Script</span><br><span class="y">Academy</span></h1>
+    <p class="hero-sub">Le cours complet de A à Z. Tu ne vas pas juste apprendre la syntaxe — tu vas comprendre <em>pourquoi</em>, <em>quand</em> et <em>comment</em>. Comme un vrai développeur.</p>
+    <button class="hero-cta" onclick="goTo(1)">Commencer le voyage →</button>
+
+    <div class="modules">
+      <div class="mc" onclick="goTo(1)"><div class="mc-ico">🧠</div><div class="mc-t">C'est quoi JS ?</div><div class="mc-d">Rôle, histoire, pourquoi apprendre</div><div class="mc-lv">NIVEAU 1</div></div>
+      <div class="mc" onclick="goTo(2)"><div class="mc-ico">📦</div><div class="mc-t">Variables & Types</div><div class="mc-d">var, let, const — les différences vraies</div><div class="mc-lv">NIVEAU 1</div></div>
+      <div class="mc" onclick="goTo(3)"><div class="mc-ico">🧮</div><div class="mc-t">Opérateurs</div><div class="mc-d">Maths, comparaison, logique</div><div class="mc-lv">NIVEAU 1</div></div>
+      <div class="mc" onclick="goTo(4)"><div class="mc-ico">🔀</div><div class="mc-t">Conditions</div><div class="mc-d">if/else, switch, ternaire</div><div class="mc-lv">NIVEAU 2</div></div>
+      <div class="mc" onclick="goTo(5)"><div class="mc-ico">🔁</div><div class="mc-t">Boucles</div><div class="mc-d">for, while, forEach</div><div class="mc-lv">NIVEAU 2</div></div>
+      <div class="mc" onclick="goTo(6)"><div class="mc-ico">🔧</div><div class="mc-t">Fonctions</div><div class="mc-d">Décl., arrow, callback, scope</div><div class="mc-lv">NIVEAU 2</div></div>
+      <div class="mc" onclick="goTo(7)"><div class="mc-ico">📋</div><div class="mc-t">Tableaux</div><div class="mc-d">map, filter, find, sort</div><div class="mc-lv">NIVEAU 3</div></div>
+      <div class="mc" onclick="goTo(8)"><div class="mc-ico">🗂️</div><div class="mc-t">Objets</div><div class="mc-d">Propriétés, méthodes, destructuring</div><div class="mc-lv">NIVEAU 3</div></div>
+      <div class="mc" onclick="goTo(9)"><div class="mc-ico">🌐</div><div class="mc-t">DOM</div><div class="mc-d">Sélectionner, modifier, créer du HTML</div><div class="mc-lv">NIVEAU 4</div></div>
+      <div class="mc" onclick="goTo(10)"><div class="mc-ico">🎯</div><div class="mc-t">Événements</div><div class="mc-d">click, input, submit, keydown</div><div class="mc-lv">NIVEAU 4</div></div>
+      <div class="mc" onclick="goTo(11)"><div class="mc-ico">🏆</div><div class="mc-t">Projet Final</div><div class="mc-d">Todo App complète — tout combiné</div><div class="mc-lv">NIVEAU 5</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 1: C'EST QUOI JS -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-1">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 01 — FONDATIONS</div>
+  <h2 class="lh1">C'est quoi <span class="hl">JavaScript</span> ?</h2>
+  <p class="lintro">Avant d'écrire une seule ligne de code, tu dois savoir ce que tu apprends, pourquoi tu l'apprends, et ce que tu vas pouvoir faire avec. C'est ça qui donne la motivation.</p>
+
+  <div class="why">
+    <div class="why-icon">🌍</div>
+    <div>
+      <div class="why-title">POURQUOI JavaScript existe ?</div>
+      <div class="why-text">En 1995, les sites web étaient du HTML mort — des pages qui ne réagissaient pas. Brendan Eich a créé JavaScript en <strong>10 jours</strong> pour donner de la vie aux pages web. Aujourd'hui, JS tourne dans les navigateurs, les serveurs (Node.js), les applications mobiles (React Native), les jeux, les IA. C'est le seul langage natif du web.</div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="cd"><h4>🌐 Côté Navigateur (Frontend)</h4><p>HTML = structure. CSS = style. <strong>JavaScript = comportement</strong>. Quand tu cliques un bouton et quelque chose se passe, c'est JS. Sans JS, ta page est une image.</p></div>
+    <div class="cd"><h4>⚙️ Côté Serveur (Node.js)</h4><p>JS peut aussi tourner sur un serveur — gérer des bases de données, créer des API. Tu apprends un langage, tu fais tout le site.</p></div>
+    <div class="cd"><h4>📱 Applications Mobiles</h4><p>React Native = applications iPhone/Android avec JavaScript. Une codebase pour 2 plateformes.</p></div>
+    <div class="cd"><h4>🎮 Jeux & 3D</h4><p>Three.js, Phaser.js — des jeux complets dans le navigateur. Le moteur JS des navigateurs est aujourd'hui ultra-rapide.</p></div>
+  </div>
+
+  <div class="cl cl-js"><span class="cl-ico">⚡</span><span>JavaScript est le <strong>seul langage</strong> qui tourne nativement dans tous les navigateurs du monde. Tu n'as rien à installer — ouvre DevTools (F12), tape du code, ça marche.</span></div>
+
+  <div class="concept">
+    <div class="concept-title">La Trinité du Web — retiens ça À VIE</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:4px">
+      <div style="background:var(--s3);border-radius:8px;padding:14px;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:6px">🏗️</div>
+        <div style="font-weight:700;margin-bottom:4px;font-size:.85rem">HTML</div>
+        <div style="font-size:.75rem;color:var(--muted)">Le SQUELETTE.<br>La structure.</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--red);margin-top:6px">&lt;button&gt;Cliquer&lt;/button&gt;</div>
+      </div>
+      <div style="background:var(--s3);border-radius:8px;padding:14px;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:6px">🎨</div>
+        <div style="font-weight:700;margin-bottom:4px;font-size:.85rem">CSS</div>
+        <div style="font-size:.75rem;color:var(--muted)">La PEAU.<br>Le style.</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--cyan);margin-top:6px">button { color: blue }</div>
+      </div>
+      <div style="background:rgba(247,223,30,.06);border:1px solid rgba(247,223,30,.15);border-radius:8px;padding:14px;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:6px">⚡</div>
+        <div style="font-weight:700;margin-bottom:4px;font-size:.85rem;color:var(--js)">JavaScript</div>
+        <div style="font-size:.75rem;color:var(--muted)">Les MUSCLES.<br>Le comportement.</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--js);margin-top:6px">btn.onclick = () => {...}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">Comment JS s'intègre dans une page HTML</div>
+    <div style="font-family:var(--mono);font-size:.8rem;line-height:2;color:#a5d6ff;background:rgba(0,0,0,.3);padding:16px;border-radius:8px;margin-top:8px">
+      <div><span style="color:var(--muted)">&lt;!-- Méthode 1: directement dans le HTML --&gt;</span></div>
+      <div><span style="color:var(--red)">&lt;script&gt;</span></div>
+      <div>&nbsp;&nbsp;<span style="color:var(--purple)">alert</span>(<span style="color:var(--green)">"Bonjour Dakar!"</span>)</div>
+      <div><span style="color:var(--red)">&lt;/script&gt;</span></div>
+      <br>
+      <div><span style="color:var(--muted)">&lt;!-- Méthode 2: fichier externe (RECOMMANDÉ) --&gt;</span></div>
+      <div><span style="color:var(--red)">&lt;script</span> <span style="color:var(--green)">src</span>=<span style="color:var(--cyan)">"script.js"</span><span style="color:var(--red)">&gt;&lt;/script&gt;</span></div>
+    </div>
+  </div>
+
+  <div class="cl cl-warn"><span class="cl-ico">⚠️</span><span>Mets toujours la balise <code class="ic">&lt;script&gt;</code> juste <strong>avant</strong> la fermeture <code class="ic">&lt;/body&gt;</code>. Pourquoi ? Pour que le HTML se charge d'abord, sinon JS essaie de modifier des éléments qui n'existent pas encore.</span></div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">TON PREMIER CODE JAVASCRIPT</div>
+      <div class="ez-hint">Ctrl+Enter pour exécuter</div>
+      <button class="run" onclick="run('e1')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e1" spellcheck="false">// Ceci est un commentaire — JS l'ignore
+// Les commentaires servent à expliquer le code
+
+// console.log() = afficher un message
+// C'est ton meilleur ami pour déboguer !
+console.log("Bienvenue à JS Academy !")
+console.log("Je m'appelle Coach Mbengue")
+
+// Tu peux faire des maths directement
+console.log(5 + 3)
+console.log(10 * 4)
+
+// Afficher plusieurs choses
+console.log("Dakar est à", 1430, "km de Paris")
+
+// Essaie de modifier ce code !</textarea>
+      <div class="op" id="out-e1"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q1">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Quel est le rôle de JavaScript dans une page web ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q1',this,false)"><div class="ql">A</div>Définir la structure (titres, paragraphes)</div>
+      <div class="qo" onclick="chk('q1',this,false)"><div class="ql">B</div>Définir l'apparence (couleurs, tailles)</div>
+      <div class="qo" onclick="chk('q1',this,true)"><div class="ql">C</div>Ajouter du comportement et de l'interactivité</div>
+      <div class="qo" onclick="chk('q1',this,false)"><div class="ql">D</div>Héberger le site sur un serveur</div>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+
+  <div class="navb">
+    <button class="b-back" onclick="goTo(0)">← Accueil</button>
+    <button class="b-next" onclick="goTo(2)">Variables & Types →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 2: VARIABLES & TYPES -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-2">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 02 — FONDATIONS</div>
+  <h2 class="lh1"><span class="hl">Variables</span> & Types</h2>
+  <p class="lintro">Une variable, c'est une boîte qui stocke une information. Mais en JS, il y a 3 façons de créer une boîte — et beaucoup d'étudiants les confondent. On va régler ça une fois pour toutes.</p>
+
+  <div class="why">
+    <div class="why-icon">📦</div>
+    <div>
+      <div class="why-title">POURQUOI ont besoin de variables ?</div>
+      <div class="why-text">Sans variables, ton programme "oublie" tout. Si tu calcules 5+3=8, cette valeur disparaît immédiatement. La variable te permet de garder la valeur, la réutiliser, la modifier. C'est la mémoire de ton programme.</div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">var vs let vs const — La vraie différence</div>
+    <table class="ttable" style="margin-top:10px">
+      <tr><th>Mot-clé</th><th>Portée (scope)</th><th>Modifiable ?</th><th>Quand utiliser</th></tr>
+      <tr>
+        <td><span class="kp kp-re">var</span></td>
+        <td style="color:var(--red)">Fonction entière (dangereux)</td>
+        <td style="color:var(--green)">✅ Oui</td>
+        <td style="color:var(--muted)">❌ ÉVITER — ancien, piégeux</td>
+      </tr>
+      <tr>
+        <td><span class="kp kp-cy">let</span></td>
+        <td style="color:var(--green)">Bloc { } uniquement (sûr)</td>
+        <td style="color:var(--green)">✅ Oui</td>
+        <td style="color:var(--green)">✅ Pour les valeurs qui changent</td>
+      </tr>
+      <tr>
+        <td><span class="kp kp-js">const</span></td>
+        <td style="color:var(--green)">Bloc { } uniquement (sûr)</td>
+        <td style="color:var(--red)">❌ Non</td>
+        <td style="color:var(--green)">✅ Pour les valeurs fixes (défaut)</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="cl cl-ok"><span class="cl-ico">✅</span><span><strong>Règle d'or :</strong> Utilise toujours <span class="kp kp-js">const</span> par défaut. Si tu réalises que la valeur doit changer, passe à <span class="kp kp-cy">let</span>. N'utilise jamais <span class="kp kp-re">var</span> — ses règles de portée causent des bugs invisibles.</span></div>
+
+  <div class="concept">
+    <div class="concept-title">Les 7 Types de données en JavaScript</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px">
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">🔢</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--orange);font-weight:700">Number</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">42, 3.14, -7, NaN</div>
+      </div>
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">📝</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--green);font-weight:700">String</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">"Dakar", 'Sénégal'</div>
+      </div>
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">✅</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--cyan);font-weight:700">Boolean</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">true ou false</div>
+      </div>
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">🚫</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--muted);font-weight:700">undefined</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">non initialisé</div>
+      </div>
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">🕳️</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--muted);font-weight:700">null</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">vide intentionnel</div>
+      </div>
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">📋</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--purple);font-weight:700">Array</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">[1, 2, 3, "Awa"]</div>
+      </div>
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">🗂️</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--pink);font-weight:700">Object</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">{ nom: "Awa" }</div>
+      </div>
+      <div style="background:var(--s3);border-radius:7px;padding:12px;text-align:center;border:1px solid var(--border)">
+        <div style="font-size:1.2rem;margin-bottom:4px">🔧</div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--js);font-weight:700">Function</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:4px">() => {}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">Template Literals — La concaténation moderne</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div class="cmp">
+        <div class="cmp-title" style="color:var(--red)">❌ Ancienne méthode (éviter)</div>
+        <div style="font-family:var(--mono);font-size:.78rem;color:#a5d6ff;background:rgba(0,0,0,.3);padding:12px;border-radius:6px">
+          <span style="color:var(--purple)">let</span> msg = <span style="color:var(--green)">"Bonjour "</span> + nom + <span style="color:var(--green)">" tu as "</span> + age + <span style="color:var(--green)">" ans"</span>
+        </div>
+      </div>
+      <div class="cmp" style="border-color:rgba(74,222,128,.2)">
+        <div class="cmp-title" style="color:var(--green)">✅ Template literal (moderne)</div>
+        <div style="font-family:var(--mono);font-size:.78rem;color:#a5d6ff;background:rgba(0,0,0,.3);padding:12px;border-radius:6px">
+          <span style="color:var(--purple)">let</span> msg = <span style="color:var(--green)">`Bonjour <span style="color:var(--js)">${nom}</span> tu as <span style="color:var(--js)">${age}</span> ans`</span>
+        </div>
+      </div>
+    </div>
+    <div class="cl cl-info" style="margin:10px 0 0"><span class="cl-ico">💡</span><span>Les backticks <code class="ic">`</code> (pas des guillemets !) permettent d'insérer des variables avec <code class="ic">${variable}</code>. Beaucoup plus lisible ! Aussi pour les chaînes multiligne.</span></div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">VARIABLES & TYPES — Expérimente !</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e2')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e2" spellcheck="false">// ===== DÉCLARATION DE VARIABLES =====
+const nom = "Aminata Diallo"      // const : ne changera pas
+const ville = "Dakar"
+let age = 22                       // let : peut changer
+let score = 0
+
+// ===== TYPES =====
+console.log(typeof nom)            // "string"
+console.log(typeof age)            // "number"
+console.log(typeof true)           // "boolean"
+console.log(typeof undefined)      // "undefined"
+
+// ===== TEMPLATE LITERALS =====
+console.log(`Nom: ${nom}`)
+console.log(`Âge: ${age} ans`)
+console.log(`Ville: ${ville}`)
+console.log(`Dans 5 ans: ${age + 5} ans`)
+
+// ===== MODIFIER UNE VARIABLE let =====
+age = 23
+console.log(`Nouvel âge: ${age}`)
+
+// ===== NaN et coercition (attention !) =====
+console.log("5" + 3)     // "53" ← JS concatène !
+console.log("5" - 3)     // 2   ← JS convertit
+console.log(Number("42")) // 42  ← conversion manuelle</textarea>
+      <div class="op" id="out-e2"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q2">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Tu veux stocker l'âge d'un utilisateur qui peut changer. Quelle déclaration utiliser ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q2',this,false)"><div class="ql">A</div><code class="ic">var age = 20</code> — var c'est le standard</div>
+      <div class="qo" onclick="chk('q2',this,true)"><div class="ql">B</div><code class="ic">let age = 20</code> — let pour les valeurs qui changent</div>
+      <div class="qo" onclick="chk('q2',this,false)"><div class="ql">C</div><code class="ic">const age = 20</code> — const c'est le défaut</div>
+      <div class="qo" onclick="chk('q2',this,false)"><div class="ql">D</div><code class="ic">age = 20</code> — sans mot-clé c'est plus simple</div>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(1)">← JS ?</button><button class="b-next" onclick="goTo(3)">Opérateurs →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 3: OPÉRATEURS -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-3">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 03 — FONDATIONS</div>
+  <h2 class="lh1"><span class="hl">Opérateurs</span></h2>
+  <p class="lintro">Les opérateurs sont les outils qui manipulent les valeurs. Maths, comparaison, logique — comprendre les opérateurs, c'est comprendre comment JS prend des décisions.</p>
+
+  <div class="cards">
+    <div class="cd">
+      <h4>🧮 Arithmétiques</h4>
+      <p><code>+</code> addition &nbsp;|&nbsp; <code>-</code> soustraction<br><code>*</code> multiplication &nbsp;|&nbsp; <code>/</code> division<br><code>%</code> modulo (reste) &nbsp;|&nbsp; <code>**</code> puissance<br><br><strong>Modulo :</strong> <code>10 % 3 = 1</code> (le reste de 10÷3). Utilisé pour savoir si un nombre est pair (<code>n % 2 === 0</code>)</p>
+    </div>
+    <div class="cd">
+      <h4>📊 Comparaison</h4>
+      <p><code>==</code> égal (avec conversion) ⚠️<br><code>===</code> strictement égal ✅<br><code>!=</code> différent &nbsp;|&nbsp; <code>!==</code> strict différent<br><code>&gt;</code> supérieur &nbsp;|&nbsp; <code>&lt;</code> inférieur<br><code>&gt;=</code> supérieur ou égal &nbsp;|&nbsp; <code>&lt;=</code></p>
+    </div>
+    <div class="cd">
+      <h4>🔗 Logiques</h4>
+      <p><code>&&</code> ET (les deux doivent être vrais)<br><code>||</code> OU (au moins un vrai)<br><code>!</code> NON (inverse le booléen)<br><br>Ex: <code>age >= 18 && aPermis</code><br>Ex: <code>estEtudiant || aRéduction</code></p>
+    </div>
+    <div class="cd">
+      <h4>✏️ Assignation</h4>
+      <p><code>=</code> assigner<br><code>+=</code> ajouter à : <code>x += 5</code> = <code>x = x + 5</code><br><code>-=</code> soustraire &nbsp;|&nbsp; <code>*=</code> multiplier<br><code>++</code> incrémenter (+1) &nbsp;|&nbsp; <code>--</code> décrémenter<br><br><code>let n=5; n++; // n vaut 6</code></p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">⚠️ == vs === — LA différence critique</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div class="cmp">
+        <div class="cmp-title" style="color:var(--red)">❌ == (double égal) — DANGEREUX</div>
+        <div style="font-family:var(--mono);font-size:.78rem;line-height:1.9;color:#a5d6ff;background:rgba(0,0,0,.3);padding:12px;border-radius:6px">
+          <div><span style="color:var(--green)">5</span> == <span style="color:var(--green)">"5"</span> &nbsp; → <span style="color:var(--green)">true</span> 😱</div>
+          <div><span style="color:var(--purple)">false</span> == <span style="color:var(--green)">0</span> &nbsp;&nbsp; → <span style="color:var(--green)">true</span> 😱</div>
+          <div><span style="color:var(--purple)">null</span> == <span style="color:var(--purple)">undefined</span> → <span style="color:var(--green)">true</span> 😱</div>
+          <div style="color:var(--muted);font-size:.7rem;margin-top:8px">JS convertit les types avant de comparer</div>
+        </div>
+      </div>
+      <div class="cmp" style="border-color:rgba(74,222,128,.2)">
+        <div class="cmp-title" style="color:var(--green)">✅ === (triple égal) — TOUJOURS UTILISER</div>
+        <div style="font-family:var(--mono);font-size:.78rem;line-height:1.9;color:#a5d6ff;background:rgba(0,0,0,.3);padding:12px;border-radius:6px">
+          <div><span style="color:var(--green)">5</span> === <span style="color:var(--green)">"5"</span> &nbsp; → <span style="color:var(--red)">false</span> ✅</div>
+          <div><span style="color:var(--purple)">false</span> === <span style="color:var(--green)">0</span> &nbsp;&nbsp; → <span style="color:var(--red)">false</span> ✅</div>
+          <div><span style="color:var(--purple)">5</span> === <span style="color:var(--purple)">5</span> &nbsp;&nbsp;&nbsp;&nbsp; → <span style="color:var(--green)">true</span> ✅</div>
+          <div style="color:var(--muted);font-size:.7rem;margin-top:8px">Compare TYPE et VALEUR. Pas de surprise.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">OPÉRATEURS — Joue avec les valeurs</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e3')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e3" spellcheck="false">// ARITHMÉTIQUES
+console.log(15 + 7)          // 22
+console.log(100 / 4)         // 25
+console.log(17 % 5)          // 2 (reste de 17÷5)
+console.log(2 ** 10)         // 1024 (2 puissance 10)
+
+// COMPARAISON (retournent true ou false)
+console.log(10 > 5)          // true
+console.log(10 === "10")     // false ← bon réflexe
+console.log(10 == "10")      // true ← dangereux
+console.log("Dakar" === "dakar") // false (majuscule !)
+
+// LOGIQUES
+let age = 20
+let aPermis = true
+console.log(age >= 18 && aPermis)   // true ET true = true
+console.log(age >= 18 && !aPermis)  // true ET false = false
+console.log(age < 18 || aPermis)    // false OU true = true
+
+// ASSIGNATION RACCOURCIE
+let score = 100
+score += 50   // score = score + 50
+console.log(score)    // 150
+score -= 20
+console.log(score)    // 130
+score++
+console.log(score)    // 131
+
+// OPÉRATEUR TERNAIRE (mini condition)
+let isAdult = age >= 18 ? "Majeur" : "Mineur"
+console.log(isAdult)  // "Majeur"</textarea>
+      <div class="op" id="out-e3"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q3">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Quel est le résultat de <code class="ic">7 % 3</code> ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q3',this,false)"><div class="ql">A</div>2.33</div>
+      <div class="qo" onclick="chk('q3',this,true)"><div class="ql">B</div>1 — c'est le reste de la division</div>
+      <div class="qo" onclick="chk('q3',this,false)"><div class="ql">C</div>4</div>
+      <div class="qo" onclick="chk('q3',this,false)"><div class="ql">D</div>0</div>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(2)">← Variables</button><button class="b-next" onclick="goTo(4)">Conditions →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 4: CONDITIONS -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-4">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 04 — NIVEAU 2</div>
+  <h2 class="lh1">Les <span class="hl">Conditions</span></h2>
+  <p class="lintro">Une condition permet à ton programme de prendre des décisions. "Si l'utilisateur est connecté, afficher le dashboard. Sinon, afficher la page de login." C'est la logique de tout programme.</p>
+
+  <div class="why">
+    <div class="why-icon">🚦</div>
+    <div>
+      <div class="why-title">ANALOGIE : LE FEU TRICOLORE DE DAKAR</div>
+      <div class="why-text"><strong>Si</strong> le feu est vert → tu avances. <strong>Sinon si</strong> le feu est orange → tu ralentis. <strong>Sinon</strong> (rouge) → tu t'arrêtes. C'est exactement if / else if / else en JavaScript. Le programme suit un chemin différent selon la condition.</div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">Syntaxe complète — if / else if / else</div>
+    <div style="font-family:var(--mono);font-size:.8rem;line-height:2;color:#a5d6ff;background:rgba(0,0,0,.3);padding:16px;border-radius:8px;margin-top:8px">
+      <div><span style="color:var(--purple)">if</span> (condition1) {</div>
+      <div>&nbsp;&nbsp;<span style="color:var(--muted)">// exécuté si condition1 est true</span></div>
+      <div>} <span style="color:var(--purple)">else if</span> (condition2) {</div>
+      <div>&nbsp;&nbsp;<span style="color:var(--muted)">// exécuté si condition1 false ET condition2 true</span></div>
+      <div>} <span style="color:var(--purple)">else</span> {</div>
+      <div>&nbsp;&nbsp;<span style="color:var(--muted)">// exécuté si TOUTES les conditions sont false</span></div>
+      <div>}</div>
+    </div>
+  </div>
+
+  <div class="cl cl-warn"><span class="cl-ico">⚠️</span><span><strong>Piège classique :</strong> ne pas mettre les accolades <code class="ic">{ }</code>. Sans accolades, seule la ligne suivante est dans le if. Toujours mettre les accolades, même pour une seule ligne.</span></div>
+
+  <div class="concept">
+    <div class="concept-title">Valeurs "truthy" et "falsy" — ce que JS considère comme faux</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div style="background:rgba(248,113,113,.05);border:1px solid rgba(248,113,113,.15);border-radius:8px;padding:14px">
+        <div style="font-weight:700;color:var(--red);margin-bottom:8px;font-size:.82rem">FALSY (considéré comme false)</div>
+        <div style="font-family:var(--mono);font-size:.78rem;line-height:1.9;color:var(--red)">
+          <div>false</div><div>0</div><div>""  (chaîne vide)</div><div>null</div><div>undefined</div><div>NaN</div>
+        </div>
+      </div>
+      <div style="background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.15);border-radius:8px;padding:14px">
+        <div style="font-weight:700;color:var(--green);margin-bottom:8px;font-size:.82rem">TRUTHY (tout le reste)</div>
+        <div style="font-family:var(--mono);font-size:.78rem;line-height:1.9;color:var(--green)">
+          <div>true</div><div>1, -1, 3.14</div><div>"texte" (non vide)</div><div>[]  (tableau vide)</div><div>{}  (objet vide)</div><div>"0", "false"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">CONDITIONS — Système de notes</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e4')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e4" spellcheck="false">// IF / ELSE IF / ELSE
+function getMention(note) {
+  if (note >= 16) {
+    return "🥇 Très bien"
+  } else if (note >= 14) {
+    return "🥈 Bien"
+  } else if (note >= 12) {
+    return "🥉 Assez bien"
+  } else if (note >= 10) {
+    return "✅ Passable"
+  } else {
+    return "❌ Ajourné"
+  }
+}
+
+console.log(getMention(18))
+console.log(getMention(14))
+console.log(getMention(9))
+
+// SWITCH — quand on teste une seule valeur
+function jourSemaine(num) {
+  switch(num) {
+    case 1: return "Lundi"
+    case 2: return "Mardi"
+    case 3: return "Mercredi"
+    case 4: return "Jeudi"
+    case 5: return "Vendredi"
+    case 6: return "Samedi"
+    case 7: return "Dimanche"
+    default: return "Numéro invalide"
+  }
+}
+
+console.log(jourSemaine(1))   // Lundi
+console.log(jourSemaine(5))   // Vendredi
+
+// TERNAIRE — condition courte sur 1 ligne
+let age = 20
+let statut = age >= 18 ? "Majeur ✅" : "Mineur ❌"
+console.log(statut)
+
+// TRUTHY / FALSY
+let prenom = ""
+if (prenom) {
+  console.log("Prenom renseigné: " + prenom)
+} else {
+  console.log("Prénom vide ! (falsy)")
+}</textarea>
+      <div class="op" id="out-e4"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q4">
+    <div class="qz-q"><span class="qbadge">QUIZ</span><code class="ic">if (0)</code> — le bloc s'exécute-t-il ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q4',this,false)"><div class="ql">A</div>Oui — 0 est un nombre valide</div>
+      <div class="qo" onclick="chk('q4',this,true)"><div class="ql">B</div>Non — 0 est "falsy" en JavaScript</div>
+      <div class="qo" onclick="chk('q4',this,false)"><div class="ql">C</div>Ça dépend du contexte</div>
+      <div class="qo" onclick="chk('q4',this,false)"><div class="ql">D</div>JS génère une erreur</div>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(3)">← Opérateurs</button><button class="b-next" onclick="goTo(5)">Boucles →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 5: BOUCLES -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-5">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 05 — NIVEAU 2</div>
+  <h2 class="lh1">Les <span class="hl">Boucles</span></h2>
+  <p class="lintro">Répéter une action X fois sans réécrire le code. Si tu as 100 étudiants, tu n'écris pas 100 fois la même chose. Tu boucles. C'est là que la puissance de la programmation apparaît.</p>
+
+  <div class="why">
+    <div class="why-icon">🌊</div>
+    <div>
+      <div class="why-title">POURQUOI les boucles sont-elles indispensables ?</div>
+      <div class="why-text">Sans boucle : traiter 1000 données = écrire 1000 lignes. Avec une boucle : 3 lignes font le même travail. Les boucles c'est ce qui donne au code sa puissance. Un développeur qui comprend les boucles peut automatiser n'importe quoi.</div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="cd">
+      <h4>🔢 for — nombre connu</h4>
+      <p>Quand tu sais combien de fois répéter. 3 parties : <code>let i=0</code> (départ), <code>i&lt;10</code> (condition), <code>i++</code> (pas).</p>
+    </div>
+    <div class="cd">
+      <h4>⏳ while — condition</h4>
+      <p>Tant qu'une condition est vraie. Pour les cas où on ne sait pas à l'avance combien de fois. Attention aux boucles infinies !</p>
+    </div>
+    <div class="cd">
+      <h4>🔄 for...of — parcourir tableau</h4>
+      <p>La façon moderne de parcourir chaque élément d'un tableau. Plus lisible que <code>for(let i=0...)</code></p>
+    </div>
+    <div class="cd">
+      <h4>🗝️ for...in — parcourir objet</h4>
+      <p>Pour parcourir les propriétés d'un objet. Donne accès à chaque clé (nom de propriété).</p>
+    </div>
+  </div>
+
+  <div class="cl cl-err"><span class="cl-ico">☠️</span><span><strong>Boucle infinie :</strong> Si la condition de sortie n'est jamais fausse, la boucle tourne indéfiniment et bloque tout. Toujours vérifier que ta variable de compteur évolue bien vers la condition de fin.</span></div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">BOUCLES — Toutes les variantes</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e5')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e5" spellcheck="false">// FOR — Table de multiplication de 7
+console.log("=== TABLE DE 7 ===")
+for (let i = 1; i <= 10; i++) {
+  console.log(`7 × ${i} = ${7 * i}`)
+}
+
+// FOR...OF — parcourir un tableau
+const villes = ["Dakar", "Thiès", "Ziguinchor", "Saint-Louis"]
+console.log("\n=== VILLES DU SÉNÉGAL ===")
+for (let ville of villes) {
+  console.log(`📍 ${ville}`)
+}
+
+// WHILE — compter jusqu'à condition
+console.log("\n=== COMPTE À REBOURS ===")
+let compte = 5
+while (compte > 0) {
+  console.log(`⏱ ${compte}`)
+  compte--  // IMPORTANT: toujours modifier la variable !
+}
+console.log("🚀 Décollage !")
+
+// break et continue
+console.log("\n=== NOMBRES PAIRS (sans 6) ===")
+for (let i = 1; i <= 10; i++) {
+  if (i === 6) continue  // sauter le 6
+  if (i === 9) break     // arrêter à 9
+  if (i % 2 === 0) console.log(i)
+}</textarea>
+      <div class="op" id="out-e5"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q5">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Quelle boucle utiliser pour parcourir chaque élément d'un tableau <code class="ic">fruits</code> ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q5',this,false)"><div class="ql">A</div><code class="ic">while (fruits)</code></div>
+      <div class="qo" onclick="chk('q5',this,true)"><div class="ql">B</div><code class="ic">for (let fruit of fruits)</code> — parcours d'éléments</div>
+      <div class="qo" onclick="chk('q5',this,false)"><div class="ql">C</div><code class="ic">for (let i in fruits)</code> — pour les objets</div>
+      <div class="qo" onclick="chk('q5',this,false)"><div class="ql">D</div>Il faut obligatoirement un for classique avec index</div>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(4)">← Conditions</button><button class="b-next" onclick="goTo(6)">Fonctions →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 6: FONCTIONS -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-6">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 06 — NIVEAU 2</div>
+  <h2 class="lh1">Les <span class="hl">Fonctions</span></h2>
+  <p class="lintro">Une fonction, c'est un bloc de code réutilisable avec un nom. Au lieu d'écrire le même code 10 fois, tu l'écris une fois dans une fonction, et tu l'appelles 10 fois. C'est le principe DRY : Don't Repeat Yourself.</p>
+
+  <div class="why">
+    <div class="why-icon">🔧</div>
+    <div>
+      <div class="why-title">QUAND créer une fonction ?</div>
+      <div class="why-text">Si tu copie-colle du code, c'est le signal : fais-en une fonction. Si un bloc de code fait une tâche précise, fais-en une fonction. Si tu veux que ton code soit testable, fais-en une fonction. Règle : <strong>une fonction = une seule responsabilité</strong>.</div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">3 façons de déclarer une fonction — Comprends les différences</div>
+    <div style="display:grid;gap:10px;margin-top:10px">
+      <div style="background:var(--s3);border-radius:8px;padding:14px">
+        <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">1. Déclaration classique (hoistée)</div>
+        <div style="font-family:var(--mono);font-size:.8rem;line-height:1.9;color:#a5d6ff">
+          <span style="color:var(--purple)">function</span> <span style="color:var(--js)">saluer</span>(prenom) {<br>
+          &nbsp;&nbsp;<span style="color:var(--purple)">return</span> <span style="color:var(--green)">`Bonjour ${prenom} !`</span><br>
+          }
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:6px">✅ Peut être appelée AVANT sa déclaration (hoisting)</div>
+      </div>
+      <div style="background:var(--s3);border-radius:8px;padding:14px">
+        <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">2. Expression (assignée à une variable)</div>
+        <div style="font-family:var(--mono);font-size:.8rem;line-height:1.9;color:#a5d6ff">
+          <span style="color:var(--purple)">const</span> saluer = <span style="color:var(--purple)">function</span>(prenom) {<br>
+          &nbsp;&nbsp;<span style="color:var(--purple)">return</span> <span style="color:var(--green)">`Bonjour ${prenom} !`</span><br>
+          }
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:6px">⚠️ Ne peut PAS être appelée avant sa déclaration</div>
+      </div>
+      <div style="background:rgba(247,223,30,.04);border:1px solid rgba(247,223,30,.1);border-radius:8px;padding:14px">
+        <div style="font-family:var(--mono);font-size:.62rem;color:var(--js);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px">3. Arrow function ⟶ La syntaxe moderne (ES6+)</div>
+        <div style="font-family:var(--mono);font-size:.8rem;line-height:1.9;color:#a5d6ff">
+          <span style="color:var(--purple)">const</span> saluer = (prenom) <span style="color:var(--js)">⟹</span> <span style="color:var(--green)">`Bonjour ${prenom} !`</span><br>
+          <span style="color:var(--muted);font-size:.75rem">// Sans accolades = return implicite</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:6px">✅ Plus courte, très utilisée. Le "=>" remplace "function"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">🏠 Portée (Scope) — où vivent les variables</div>
+    <div class="scope-box">
+      <div class="scope-label">🌍 Portée globale</div>
+      <div style="font-family:var(--mono);font-size:.78rem;color:var(--green)">const appName = "JS Academy" ← accessible PARTOUT</div>
+      <div class="scope-box" style="margin-top:14px">
+        <div class="scope-label">🔧 Portée de la fonction</div>
+        <div style="font-family:var(--mono);font-size:.78rem;color:var(--cyan)">function calculer() {<br>&nbsp;&nbsp;let resultat = 42 &nbsp;<span style="color:var(--muted)">← existe seulement ICI</span><br>}</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:6px">❌ resultat n'existe PAS en dehors de la fonction</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">FONCTIONS — Toutes les formes</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e6')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e6" spellcheck="false">// DÉCLARATION CLASSIQUE
+function additionner(a, b) {
+  return a + b
+}
+console.log(additionner(5, 3))  // 8
+
+// ARROW FUNCTION — courte
+const multiplier = (a, b) => a * b
+console.log(multiplier(4, 7))  // 28
+
+// ARROW FUNCTION — avec bloc
+const calculerTVA = (prix) => {
+  const tva = prix * 0.18
+  const total = prix + tva
+  return { ht: prix, tva: tva, ttc: total }
+}
+const result = calculerTVA(1000)
+console.log(`HT: ${result.ht} FCFA`)
+console.log(`TVA: ${result.tva} FCFA`)
+console.log(`TTC: ${result.ttc} FCFA`)
+
+// PARAMÈTRES PAR DÉFAUT
+const saluer = (prenom, titre = "Étudiant") => {
+  return `Bonjour ${titre} ${prenom} !`
+}
+console.log(saluer("Awa"))           // titre par défaut
+console.log(saluer("Moussa", "Dr")) // titre personnalisé
+
+// FONCTIONS COMME VALEURS (callback)
+const nombres = [5, 2, 8, 1, 9, 3]
+const doubles = nombres.map(n => n * 2)
+console.log(doubles)</textarea>
+      <div class="op" id="out-e6"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q6">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Quelle version arrow function est correcte et retourne directement la valeur sans accolades ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q6',this,false)"><div class="ql">A</div><code class="ic">const f = (x) => { x * 2 }</code></div>
+      <div class="qo" onclick="chk('q6',this,true)"><div class="ql">B</div><code class="ic">const f = (x) => x * 2</code></div>
+      <div class="qo" onclick="chk('q6',this,false)"><div class="ql">C</div><code class="ic">const f = function(x) => x * 2</code></div>
+      <div class="qo" onclick="chk('q6',this,false)"><div class="ql">D</div><code class="ic">const f => (x) = x * 2</code></div>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(5)">← Boucles</button><button class="b-next" onclick="goTo(7)">Tableaux →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 7: TABLEAUX -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-7">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 07 — NIVEAU 3</div>
+  <h2 class="lh1">Tableaux <span class="hl">Avancés</span></h2>
+  <p class="lintro">En JS, les tableaux ont des méthodes puissantes qui remplacent les boucles manuelles. map, filter, find, reduce, sort — maîtrise ces 5, tu maîtrises 80% du traitement de données.</p>
+
+  <div class="why">
+    <div class="why-icon">🛠️</div>
+    <div>
+      <div class="why-title">POURQUOI apprendre ces méthodes ?</div>
+      <div class="why-text">Tout développeur JS moderne utilise ces méthodes quotidiennement. React, Vue, Angular — tous manipulent des tableaux avec map et filter. C'est du code lisible, expressif, professionnel. Si tu maîtrises ces méthodes, tu lis n'importe quel projet JS.</div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="cd"><h4>🗺️ .map() — Transformer</h4><p><strong>Retourne un NOUVEAU tableau</strong> transformé. N'existe que pour créer. Chaque élément est transformé par la fonction.<br><code>tab.map(x => x * 2)</code> → double chaque élément</p></div>
+    <div class="cd"><h4>🔍 .filter() — Filtrer</h4><p><strong>Retourne un NOUVEAU tableau</strong> filtré. Garde seulement les éléments où la fonction retourne true.<br><code>tab.filter(x => x > 5)</code> → garde les > 5</p></div>
+    <div class="cd"><h4>🎯 .find() — Trouver</h4><p><strong>Retourne le PREMIER élément</strong> qui satisfait la condition. Retourne undefined si rien trouvé.<br><code>tab.find(x => x > 5)</code></p></div>
+    <div class="cd"><h4>📊 .reduce() — Accumuler</h4><p>Réduit le tableau à une seule valeur (somme, produit, objet). Le plus puissant mais aussi le plus complexe.<br><code>tab.reduce((acc,x) => acc+x, 0)</code></p></div>
+    <div class="cd"><h4>🔀 .sort() — Trier</h4><p>Trie le tableau. Attention : par défaut, il trie en texte ! Pour les nombres : <code>.sort((a,b) => a-b)</code></p></div>
+    <div class="cd"><h4>✅ .some() / .every()</h4><p><code>.some()</code> → au moins un élément satisfait la condition.<br><code>.every()</code> → tous les éléments satisfont la condition.</p></div>
+  </div>
+
+  <div class="cl cl-js"><span class="cl-ico">⚡</span><span><strong>La règle des méthodes :</strong> map/filter/find/some/every ne modifient pas le tableau original. Elles retournent un nouveau tableau ou une valeur. C'est l'immutabilité — un principe fondamental en JavaScript moderne.</span></div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">MÉTHODES DE TABLEAU — La puissance de JS</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e7')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e7" spellcheck="false">const etudiants = [
+  { nom: "Awa Diallo",   note: 16, ville: "Dakar" },
+  { nom: "Moussa Sow",   note: 9,  ville: "Thiès" },
+  { nom: "Fatou Ndiaye", note: 14, ville: "Dakar" },
+  { nom: "Omar Ba",      note: 11, ville: "Ziguinchor" },
+  { nom: "Aïda Fall",   note: 18, ville: "Dakar" }
+]
+
+// MAP — extraire juste les noms
+const noms = etudiants.map(e => e.nom)
+console.log("Noms:", noms)
+
+// FILTER — seulement les reçus (note >= 10)
+const recus = etudiants.filter(e => e.note >= 10)
+console.log("Reçus:", recus.map(e => e.nom))
+
+// FIND — chercher un étudiant spécifique
+const awa = etudiants.find(e => e.nom.includes("Awa"))
+console.log("Awa:", awa)
+
+// REDUCE — calculer la moyenne
+const total = etudiants.reduce((acc, e) => acc + e.note, 0)
+const moyenne = total / etudiants.length
+console.log("Moyenne classe:", moyenne.toFixed(2))
+
+// SORT — trier par note décroissante
+const classement = [...etudiants].sort((a, b) => b.note - a.note)
+console.log("\n=== CLASSEMENT ===")
+classement.forEach((e, i) => {
+  console.log(`${i+1}. ${e.nom} — ${e.note}/20`)
+})
+
+// SOME / EVERY
+console.log("Un >= 18?", etudiants.some(e => e.note >= 18))
+console.log("Tous >= 10?", etudiants.every(e => e.note >= 10))</textarea>
+      <div class="op" id="out-e7"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q7">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Quelle méthode utiliser pour calculer la SOMME de tous les éléments d'un tableau ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q7',this,false)"><div class="ql">A</div><code class="ic">.map()</code> — transformer les éléments</div>
+      <div class="qo" onclick="chk('q7',this,false)"><div class="ql">B</div><code class="ic">.filter()</code> — filtrer les éléments</div>
+      <div class="qo" onclick="chk('q7',this,true)"><div class="ql">C</div><code class="ic">.reduce()</code> — accumuler en une seule valeur</div>
+      <div class="qo" onclick="chk('q7',this,false)"><div class="ql">D</div><code class="ic">.find()</code> — trouver un élément</div>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(6)">← Fonctions</button><button class="b-next" onclick="goTo(8)">Objets →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 8: OBJETS -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-8">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 08 — NIVEAU 3</div>
+  <h2 class="lh1">Les <span class="hl">Objets</span></h2>
+  <p class="lintro">Un objet en JS, c'est un regroupement de données liées sous un même nom. Plutôt que d'avoir nom, age, ville en 3 variables séparées, tu les mets ensemble dans un objet "personne". C'est comme une fiche.</p>
+
+  <div class="why">
+    <div class="why-icon">🗂️</div>
+    <div>
+      <div class="why-title">ANALOGIE : LA FICHE D'INSCRIPTION GOMYCODE</div>
+      <div class="why-text">Quand tu t'inscris, on remplit une fiche : nom, prénom, téléphone, niveau, ville. Cette fiche, c'est un objet JS. Chaque ligne de la fiche est une <strong>propriété</strong>. La valeur remplie est la <strong>valeur</strong>. En JS : <code style="font-family:var(--mono);color:var(--js)">{ nom: "Awa", niveau: "Débutant" }</code></div>
+    </div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">OBJETS — Tout sur les objets JS</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e8')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e8" spellcheck="false">// CRÉER UN OBJET
+const etudiant = {
+  nom: "Awa Diallo",
+  age: 22,
+  ville: "Dakar",
+  notes: [14, 16, 12, 18],
+  actif: true
+}
+
+// ACCÈS AUX PROPRIÉTÉS
+console.log(etudiant.nom)          // notation point
+console.log(etudiant["age"])       // notation crochets
+console.log(etudiant.notes[0])     // accès tableau dans objet
+
+// MODIFIER / AJOUTER
+etudiant.age = 23
+etudiant.email = "awa@gmail.com"  // nouvelle propriété
+console.log(etudiant.age, etudiant.email)
+
+// MÉTHODES (fonctions dans un objet)
+const calculatrice = {
+  valeur: 0,
+  ajouter(n) { this.valeur += n },
+  soustraire(n) { this.valeur -= n },
+  resultat() { return this.valeur }
+}
+calculatrice.ajouter(100)
+calculatrice.ajouter(50)
+calculatrice.soustraire(20)
+console.log("Résultat:", calculatrice.resultat())
+
+// DESTRUCTURING — extraire des propriétés
+const { nom, ville, age } = etudiant
+console.log(`${nom}, ${age} ans, ${ville}`)
+
+// SPREAD OPERATOR — copier un objet
+const etudiant2 = { ...etudiant, nom: "Moussa Ba" }
+console.log(etudiant2.nom, etudiant2.ville)
+
+// Object.keys / values / entries
+console.log("Clés:", Object.keys(etudiant))
+console.log("Valeurs:", Object.values(etudiant))</textarea>
+      <div class="op" id="out-e8"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="cl cl-info"><span class="cl-ico">💡</span><span><strong>this</strong> dans un objet = "cet objet lui-même". Dans la méthode <code class="ic">ajouter(n)</code>, <code class="ic">this.valeur</code> désigne la propriété <code class="ic">valeur</code> de l'objet. C'est la référence à soi-même.</span></div>
+
+  <div class="qz" id="q8">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Quel est le résultat de <code class="ic">const {nom, age} = personne</code> ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q8',this,false)"><div class="ql">A</div>Crée un tableau avec nom et age</div>
+      <div class="qo" onclick="chk('q8',this,true)"><div class="ql">B</div>Crée deux variables nom et age avec les valeurs de l'objet personne</div>
+      <div class="qo" onclick="chk('q8',this,false)"><div class="ql">C</div>Supprime nom et age de l'objet</div>
+      <div class="qo" onclick="chk('q8',this,false)"><div class="ql">D</div>Erreur de syntaxe</div>
+    </div>
+    <div class="qfb" id="q8-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(7)">← Tableaux</button><button class="b-next" onclick="goTo(9)">DOM →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 9: DOM -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-9">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 09 — NIVEAU 4</div>
+  <h2 class="lh1">Le <span class="hl">DOM</span></h2>
+  <p class="lintro">Le DOM (Document Object Model), c'est la représentation de ta page HTML sous forme d'objets JavaScript. Avec JS, tu peux sélectionner n'importe quel élément HTML et le modifier en temps réel — sans recharger la page.</p>
+
+  <div class="why">
+    <div class="why-icon">🌐</div>
+    <div>
+      <div class="why-title">POURQUOI le DOM est la vraie magie de JS ?</div>
+      <div class="why-text">Jusqu'ici, tout ce que tu as fait tournait en console. Le DOM, c'est ce qui connecte ton JavaScript à ta vraie page web. Changer du texte, ajouter des éléments, changer des couleurs, tout ça se fait via le DOM. C'est ici que JavaScript devient visible pour l'utilisateur.</div>
+    </div>
+  </div>
+
+  <div class="dom-tree">
+    <div style="font-size:.62rem;color:var(--muted);margin-bottom:10px;letter-spacing:1px">ARBRE DOM — STRUCTURE D'UNE PAGE HTML</div>
+    <div class="dom-node" onclick="domClick(this,'document')"><span style="color:var(--muted)">▼</span> <span class="dom-tag">document</span></div>
+    <div class="dom-node" onclick="domClick(this,'html')"><div class="dom-indent"></div><span style="color:var(--muted)">▼</span> <span class="dom-tag">&lt;html&gt;</span></div>
+    <div class="dom-node" onclick="domClick(this,'head')"><div class="dom-indent"></div><div class="dom-indent"></div><span style="color:var(--muted)">▼</span> <span class="dom-tag">&lt;head&gt;</span> <span class="dom-txt">titre, styles, meta...</span></div>
+    <div class="dom-node" onclick="domClick(this,'body')"><div class="dom-indent"></div><div class="dom-indent"></div><span style="color:var(--muted)">▼</span> <span class="dom-tag">&lt;body&gt;</span></div>
+    <div class="dom-node" onclick="domClick(this,'h1')"><div class="dom-indent"></div><div class="dom-indent"></div><div class="dom-indent"></div><span style="color:var(--muted)">— </span> <span class="dom-tag">&lt;h1</span> <span class="dom-attr">id=<span class="dom-txt">"titre"</span></span><span class="dom-tag">&gt;</span> <span class="dom-txt">JS Academy</span></div>
+    <div class="dom-node" onclick="domClick(this,'div')"><div class="dom-indent"></div><div class="dom-indent"></div><div class="dom-indent"></div><span style="color:var(--muted)">▼</span> <span class="dom-tag">&lt;div</span> <span class="dom-attr">class=<span class="dom-txt">"container"</span></span><span class="dom-tag">&gt;</span></div>
+    <div class="dom-node" onclick="domClick(this,'btn')"><div class="dom-indent"></div><div class="dom-indent"></div><div class="dom-indent"></div><div class="dom-indent"></div><span style="color:var(--muted)">— </span> <span class="dom-tag">&lt;button</span> <span class="dom-attr">id=<span class="dom-txt">"monBtn"</span></span><span class="dom-tag">&gt;</span> <span class="dom-txt">Cliquer</span></div>
+    <div id="domInfo" style="margin-top:12px;padding:10px;background:rgba(247,223,30,.05);border-radius:6px;font-size:.75rem;color:var(--js);font-family:var(--mono);display:none"></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">Sélectionner des éléments — Les méthodes essentielles</div>
+    <table class="ttable" style="margin-top:10px">
+      <tr><th>Méthode</th><th>Sélectionne</th><th>Exemple</th></tr>
+      <tr><td><code class="ic">getElementById()</code></td><td>Un seul élément par ID</td><td><code class="ic">document.getElementById("titre")</code></td></tr>
+      <tr><td><code class="ic">querySelector()</code></td><td>Le premier qui correspond (CSS)</td><td><code class="ic">document.querySelector(".btn")</code></td></tr>
+      <tr><td><code class="ic">querySelectorAll()</code></td><td>Tous les éléments (CSS)</td><td><code class="ic">document.querySelectorAll("p")</code></td></tr>
+      <tr><td><code class="ic">getElementsByClassName()</code></td><td>Par classe (ancienne méthode)</td><td><code class="ic">document.getElementsByClassName("card")</code></td></tr>
+    </table>
+  </div>
+
+  <div class="ldemo">
+    <div class="ldemo-bar">🎮 DEMO LIVE DOM — Modifie des éléments en temps réel</div>
+    <div class="ldemo-content">
+      <div style="background:var(--s2);border-radius:8px;padding:20px;margin-bottom:16px">
+        <h2 id="demo-titre" style="font-family:var(--head);font-size:1.8rem;color:var(--js);margin-bottom:8px;transition:all .3s">Coach Mbengue — JS Academy</h2>
+        <p id="demo-texte" style="color:var(--muted);font-size:.88rem;transition:all .3s">Cliquez les boutons pour modifier ce contenu avec JavaScript !</p>
+        <div id="demo-zone" style="margin-top:12px;min-height:20px"></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button class="ev-btn" style="background:var(--js);color:#000" onclick="domDemo('texte')">Changer le texte</button>
+        <button class="ev-btn" style="background:var(--cyan);color:#000" onclick="domDemo('couleur')">Changer la couleur</button>
+        <button class="ev-btn" style="background:var(--purple);color:#fff" onclick="domDemo('element')">Ajouter un élément</button>
+        <button class="ev-btn" style="background:var(--green);color:#000" onclick="domDemo('style')">Changer le style</button>
+        <button class="ev-btn" style="background:var(--red);color:#fff" onclick="domDemo('reset')">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">DOM — Manipulation complète</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e9')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e9" spellcheck="false">// ===== SÉLECTION =====
+// (en dehors de cet éditeur, avec une vraie page HTML)
+
+// const titre = document.getElementById("monTitre")
+// const bouton = document.querySelector(".btn-primary")
+// const tous = document.querySelectorAll("li")
+
+// ===== MODIFIER DU CONTENU =====
+// element.textContent = "Nouveau texte"  // texte seulement
+// element.innerHTML = "<b>Texte gras</b>"  // HTML complet
+
+// ===== MODIFIER LE STYLE =====
+// element.style.color = "red"
+// element.style.fontSize = "20px"
+// element.style.display = "none"  // cacher
+
+// ===== CLASSES CSS =====
+// element.classList.add("active")
+// element.classList.remove("active")
+// element.classList.toggle("active")  // ajoute ou retire
+
+// ===== CRÉER ET AJOUTER DES ÉLÉMENTS =====
+// const div = document.createElement("div")
+// div.textContent = "Nouveau bloc"
+// div.classList.add("card")
+// document.body.appendChild(div)  // ajouter à la fin
+
+// Démo en console :
+console.log("Structure DOM simulée :")
+const fakePage = {
+  title: "JS Academy",
+  sections: ["Variables", "Fonctions", "DOM"],
+  modifier(section, val) {
+    this[section] = val
+    console.log(`DOM mis à jour: ${section} = ${val}`)
+  }
+}
+fakePage.modifier("title", "JavaScript Mastery")
+console.log("Page:", fakePage.title)
+fakePage.sections.forEach(s => console.log(`  - ${s}`))</textarea>
+      <div class="op" id="out-e9"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q9">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Pour sélectionner un élément avec <code class="ic">id="monTitre"</code>, quelle est la méthode la plus adaptée ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q9',this,true)"><div class="ql">A</div><code class="ic">document.getElementById("monTitre")</code></div>
+      <div class="qo" onclick="chk('q9',this,false)"><div class="ql">B</div><code class="ic">document.querySelector("monTitre")</code></div>
+      <div class="qo" onclick="chk('q9',this,false)"><div class="ql">C</div><code class="ic">document.getElement("monTitre")</code></div>
+      <div class="qo" onclick="chk('q9',this,false)"><div class="ql">D</div><code class="ic">document.find("monTitre")</code></div>
+    </div>
+    <div class="qfb" id="q9-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(8)">← Objets</button><button class="b-next" onclick="goTo(10)">Événements →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 10: ÉVÉNEMENTS -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-10">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 10 — NIVEAU 4</div>
+  <h2 class="lh1"><span class="hl">Événements</span></h2>
+  <p class="lintro">Un événement = quelque chose qui se passe (clic, frappe clavier, soumission formulaire). JS "écoute" ces événements et réagit. C'est ce qui rend une page web vivante et interactive.</p>
+
+  <div class="why">
+    <div class="why-icon">🎯</div>
+    <div>
+      <div class="why-title">COMMENT fonctionne un événement ?</div>
+      <div class="why-text"><strong>3 étapes :</strong> 1) Sélectionner l'élément. 2) Choisir l'événement (click, input, submit...). 3) Définir la fonction à exécuter (le "listener"). C'est le pattern : <code style="font-family:var(--mono);color:var(--js)">element.addEventListener("événement", fonction)</code></div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="cd"><h4>🖱️ Souris</h4><p><code>click</code> un clic<br><code>dblclick</code> double clic<br><code>mouseover</code> survol<br><code>mouseout</code> fin de survol<br><code>contextmenu</code> clic droit</p></div>
+    <div class="cd"><h4>⌨️ Clavier</h4><p><code>keydown</code> touche appuyée<br><code>keyup</code> touche relâchée<br><code>keypress</code> (ancien, éviter)<br><br><code>event.key</code> → quelle touche ?<br><code>event.code</code> → code physique</p></div>
+    <div class="cd"><h4>📝 Formulaire</h4><p><code>submit</code> soumission<br><code>input</code> valeur change<br><code>change</code> perd le focus<br><code>focus</code> reçoit le focus<br><code>blur</code> perd le focus</p></div>
+    <div class="cd"><h4>📄 Page</h4><p><code>DOMContentLoaded</code> page chargée<br><code>load</code> tout chargé<br><code>scroll</code> défilement<br><code>resize</code> redimensionnement</p></div>
+  </div>
+
+  <div class="concept">
+    <div class="concept-title">L'objet event — Ce que JS te donne automatiquement</div>
+    <div style="font-family:var(--mono);font-size:.8rem;line-height:2;color:#a5d6ff;background:rgba(0,0,0,.3);padding:14px;border-radius:8px;margin-top:8px">
+      <div>btn.<span style="color:var(--js)">addEventListener</span>(<span style="color:var(--green)">"click"</span>, <span style="color:var(--purple)">function</span>(<span style="color:var(--orange)">event</span>) {</div>
+      <div>&nbsp;&nbsp;console.log(event.<span style="color:var(--cyan)">target</span>) &nbsp;<span style="color:var(--muted)">← l'élément cliqué</span></div>
+      <div>&nbsp;&nbsp;console.log(event.<span style="color:var(--cyan)">type</span>) &nbsp;&nbsp;<span style="color:var(--muted)">← "click"</span></div>
+      <div>&nbsp;&nbsp;event.<span style="color:var(--red)">preventDefault</span>() &nbsp;<span style="color:var(--muted)">← annule comportement défaut</span></div>
+      <div>})</div>
+    </div>
+  </div>
+
+  <!-- EVENT DEMO LIVE -->
+  <div class="ldemo">
+    <div class="ldemo-bar">🎮 DÉMO ÉVÉNEMENTS — Interagis avec les éléments</div>
+    <div class="ldemo-content">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <button class="ev-btn" id="evBtn1" style="background:var(--js);color:#000">🖱️ Clique-moi</button>
+        <button class="ev-btn" id="evBtn2" style="background:var(--cyan);color:#000" onmouseover="evLog('🎯 Survol !')" onmouseout="evLog('👋 Fin de survol')">Survole-moi</button>
+        <button class="ev-btn" id="evBtn3" style="background:var(--purple);color:#fff" ondblclick="evLog('⚡ Double clic détecté !')">Double-clic</button>
+      </div>
+      <div style="margin-bottom:12px">
+        <input type="text" id="evInput" placeholder="Tape quelque chose..." style="background:var(--s2);border:1px solid var(--border2);border-radius:6px;padding:8px 12px;color:var(--text);font-family:var(--body);font-size:.84rem;outline:none;width:280px">
+        <span id="evCounter" style="font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-left:8px">0 caractères</span>
+      </div>
+      <div class="ev-log" id="evLog">
+        <div style="color:var(--muted);font-size:.72rem">👆 Interagis avec les éléments ci-dessus...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">ÉVÉNEMENTS — Code complet</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e10')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e10" spellcheck="false">// ===== PATTERN FONDAMENTAL =====
+// element.addEventListener("événement", handler)
+
+// EXEMPLE COMPLET — À mettre dans ton fichier script.js
+/*
+// Attendre que le DOM soit chargé
+document.addEventListener("DOMContentLoaded", () => {
+  
+  // Sélectionner les éléments
+  const btn = document.getElementById("monBouton")
+  const input = document.getElementById("monInput")
+  const liste = document.getElementById("maListe")
+
+  // Événement click
+  btn.addEventListener("click", () => {
+    const valeur = input.value.trim()
+    
+    if (valeur === "") {
+      alert("Champ vide !")
+      return
+    }
+    
+    // Créer et ajouter un élément
+    const li = document.createElement("li")
+    li.textContent = valeur
+    liste.appendChild(li)
+    input.value = ""  // vider le champ
+  })
+
+  // Événement input (en temps réel)
+  input.addEventListener("input", (e) => {
+    const nb = e.target.value.length
+    document.getElementById("compteur").textContent = nb + " caractères"
+  })
+
+  // Touche Entrée = clic sur bouton
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") btn.click()
+  })
+})
+*/
+
+// Simulation en console
+console.log("Événements JS — Concepts clés:")
+const events = ["click", "input", "submit", "keydown", "DOMContentLoaded"]
+events.forEach(e => {
+  console.log(`• addEventListener("${e}", handler)`)
+})
+console.log("\nToujours utiliser addEventListener !")
+console.log("Jamais onclick=... directement dans le HTML")</textarea>
+      <div class="op" id="out-e10"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <div class="qz" id="q10">
+    <div class="qz-q"><span class="qbadge">QUIZ</span>Comment annuler le comportement par défaut d'un formulaire (rechargement de page) ?</div>
+    <div class="qopts">
+      <div class="qo" onclick="chk('q10',this,false)"><div class="ql">A</div><code class="ic">event.stop()</code></div>
+      <div class="qo" onclick="chk('q10',this,true)"><div class="ql">B</div><code class="ic">event.preventDefault()</code></div>
+      <div class="qo" onclick="chk('q10',this,false)"><div class="ql">C</div><code class="ic">event.cancel()</code></div>
+      <div class="qo" onclick="chk('q10',this,false)"><div class="ql">D</div><code class="ic">return null</code></div>
+    </div>
+    <div class="qfb" id="q10-fb"></div>
+  </div>
+
+  <div class="navb"><button class="b-back" onclick="goTo(9)">← DOM</button><button class="b-next" onclick="goTo(11)">Projet Final 🏆 →</button></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SEC 11: PROJET FINAL -->
+<!-- ============================================================ -->
+<div class="sec" id="sec-11">
+  <div class="lv-pill"><div class="lv-dot"></div>MODULE 11 — PROJET FINAL NIVEAU 5</div>
+  <h2 class="lh1">Projet <span class="hl">Final</span></h2>
+  <p class="lintro">On combine TOUT ce qu'on a appris : variables, fonctions, tableaux, objets, DOM, événements. Tu vas construire une Todo App complète — le projet classique qui montre que tu maîtrises JavaScript.</p>
+
+  <div class="why">
+    <div class="why-icon">🏗️</div>
+    <div>
+      <div class="why-title">CE QUE TU VAS CONSTRUIRE</div>
+      <div class="why-text">Une application Todo fonctionnelle avec : ajouter des tâches, les marquer comme complétées, les supprimer, filtrer (toutes/actives/terminées), compteur en temps réel. Chaque fonctionnalité utilise des concepts vus dans le cours.</div>
+    </div>
+  </div>
+
+  <!-- LIVE TODO APP -->
+  <div class="ldemo">
+    <div class="ldemo-bar">🚀 TODO APP — Application complète (fonctionne maintenant !)</div>
+    <div class="ldemo-content">
+      <div style="max-width:520px">
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <input type="text" id="todoInput" placeholder="Nouvelle tâche..." style="flex:1;background:var(--s2);border:1px solid var(--border2);border-radius:7px;padding:10px 14px;color:var(--text);font-family:var(--body);font-size:.88rem;outline:none;">
+          <button onclick="addTodo()" style="background:var(--js);color:#000;font-weight:700;padding:10px 18px;border:none;border-radius:7px;cursor:pointer;font-family:var(--body);font-size:.88rem">+ Ajouter</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:12px">
+          <button class="filter-btn active-filter" id="fAll" onclick="filterTodo('all')">Toutes</button>
+          <button class="filter-btn" id="fActive" onclick="filterTodo('active')">Actives</button>
+          <button class="filter-btn" id="fDone" onclick="filterTodo('done')">Terminées</button>
+          <span id="todoCount" style="margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--muted);align-self:center">0 tâche(s)</span>
+        </div>
+        <div id="todoList" style="display:flex;flex-direction:column;gap:6px;min-height:60px"></div>
+        <div id="todoEmpty" style="text-align:center;padding:20px;color:var(--muted);font-size:.82rem;display:none">Aucune tâche 🎉</div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  .filter-btn{background:var(--s2);border:1px solid var(--border);color:var(--muted);font-family:var(--body);font-size:.78rem;padding:6px 14px;border-radius:5px;cursor:pointer;transition:all .15s;}
+  .filter-btn:hover,.active-filter{background:rgba(247,223,30,.1);border-color:rgba(247,223,30,.3);color:var(--js);}
+  .todo-item{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;transition:all .2s;}
+  .todo-item.done-item{opacity:.5;}
+  .todo-cb{width:18px;height:18px;border-radius:4px;border:2px solid var(--border2);cursor:pointer;flex-shrink:0;transition:all .15s;background:transparent;}
+  .todo-cb.checked{background:var(--green);border-color:var(--green);}
+  .todo-txt{flex:1;font-size:.85rem;}
+  .todo-txt.done-txt{text-decoration:line-through;color:var(--muted);}
+  .todo-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.9rem;padding:2px 4px;border-radius:3px;transition:color .15s;}
+  .todo-del:hover{color:var(--red);}
+  </style>
+
+  <div class="concept">
+    <div class="concept-title">Analyse du code — Chaque concept utilisé</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div style="background:var(--s3);border-radius:8px;padding:14px">
+        <div style="font-weight:700;font-size:.8rem;margin-bottom:10px;color:var(--js)">📦 Variables & Objets</div>
+        <div style="font-family:var(--mono);font-size:.74rem;line-height:1.9;color:var(--muted)">
+          const todos = [] ← tableau de tâches<br>
+          let filtre = "all" ← état de filtre<br>
+          { id, texte, done } ← objet tâche
+        </div>
+      </div>
+      <div style="background:var(--s3);border-radius:8px;padding:14px">
+        <div style="font-weight:700;font-size:.8rem;margin-bottom:10px;color:var(--cyan)">🔧 Fonctions</div>
+        <div style="font-family:var(--mono);font-size:.74rem;line-height:1.9;color:var(--muted)">
+          addTodo() ← ajouter<br>
+          toggleTodo(id) ← cocher<br>
+          deleteTodo(id) ← supprimer<br>
+          renderTodos() ← afficher
+        </div>
+      </div>
+      <div style="background:var(--s3);border-radius:8px;padding:14px">
+        <div style="font-weight:700;font-size:.8rem;margin-bottom:10px;color:var(--green)">📋 Tableaux</div>
+        <div style="font-family:var(--mono);font-size:.74rem;line-height:1.9;color:var(--muted)">
+          .push() ← ajouter une tâche<br>
+          .filter() ← filtrer par état<br>
+          .find() ← trouver par ID<br>
+          .forEach() ← afficher chaque tâche
+        </div>
+      </div>
+      <div style="background:var(--s3);border-radius:8px;padding:14px">
+        <div style="font-weight:700;font-size:.8rem;margin-bottom:10px;color:var(--purple)">🌐 DOM & Événements</div>
+        <div style="font-family:var(--mono);font-size:.74px;line-height:1.9;font-size:.74rem;color:var(--muted)">
+          createElement() ← créer item<br>
+          appendChild() ← ajouter au DOM<br>
+          addEventListener() ← écouter<br>
+          textContent ← modifier texte
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ez">
+    <div class="ez-head">
+      <div class="ez-dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div>
+      <div class="ez-label">CODE SOURCE COMPLET — Todo App (copie dans ton projet !)</div>
+      <div class="ez-hint">Ctrl+Enter</div>
+      <button class="run" onclick="run('e11')">▶ Run</button>
+    </div>
+    <div class="ez-body">
+      <textarea class="cta" id="e11" spellcheck="false">// ============================================
+// TODO APP — Code complet à utiliser dans un
+// fichier script.js avec un fichier HTML
+// ============================================
+
+// ===== DONNÉES =====
+let todos = []
+let filtre = "all"
+let nextId = 1
+
+// ===== FONCTIONS MÉTIER =====
+
+// Ajouter une tâche
+function addTodo(texte) {
+  if (!texte.trim()) {
+    console.log("⚠️ Texte vide !")
+    return
+  }
+  const todo = {
+    id: nextId++,
+    texte: texte.trim(),
+    done: false,
+    date: new Date().toLocaleDateString('fr-FR')
+  }
+  todos.push(todo)
+  console.log(`✅ Ajouté: "${todo.texte}"`)
+}
+
+// Marquer comme faite / non faite
+function toggleTodo(id) {
+  const todo = todos.find(t => t.id === id)
+  if (todo) {
+    todo.done = !todo.done
+    console.log(`🔄 "${todo.texte}" → ${todo.done ? "Fait" : "À faire"}`)
+  }
+}
+
+// Supprimer une tâche
+function deleteTodo(id) {
+  const avant = todos.length
+  todos = todos.filter(t => t.id !== id)
+  if (todos.length < avant) console.log(`🗑 Tâche ${id} supprimée`)
+}
+
+// Obtenir les tâches selon filtre
+function getTodos() {
+  switch(filtre) {
+    case "active": return todos.filter(t => !t.done)
+    case "done":   return todos.filter(t => t.done)
+    default:       return todos
+  }
+}
+
+// Afficher le résumé
+function afficher() {
+  const visible = getTodos()
+  const total = todos.length
+  const faites = todos.filter(t => t.done).length
+  console.log(`\n=== TODOS (${filtre}) ===`)
+  console.log(`Total: ${total} | Faites: ${faites} | Restantes: ${total - faites}`)
+  visible.forEach(t => {
+    console.log(`${t.done ? "✅" : "⬜"} [${t.id}] ${t.texte}`)
+  })
+}
+
+// ===== SIMULATION =====
+addTodo("Apprendre JavaScript")
+addTodo("Faire le projet final")
+addTodo("Pratiquer chaque jour")
+toggleTodo(1)  // marquer la 1ère comme faite
+afficher()
+
+filtre = "active"
+afficher()  // seulement les non-faites</textarea>
+      <div class="op" id="out-e11"><div class="op-lbl">Console</div></div>
+    </div>
+  </div>
+
+  <!-- RÉCAP FINAL -->
+  <div class="final" style="padding:40px 0 0">
+    <div style="font-size:4rem;margin-bottom:16px">🏆</div>
+    <h2>Tu as tout appris !</h2>
+    <p>De zéro à une application complète. Tu connais maintenant les fondations qui te permettent de construire n'importe quoi en JavaScript.</p>
+
+    <div class="badges">
+      <div class="badge"><div class="be">🧠</div><div class="bt">JS Basics</div></div>
+      <div class="badge"><div class="be">📦</div><div class="bt">Variables</div></div>
+      <div class="badge"><div class="be">🧮</div><div class="bt">Opérateurs</div></div>
+      <div class="badge"><div class="be">🔀</div><div class="bt">Conditions</div></div>
+      <div class="badge"><div class="be">🔁</div><div class="bt">Boucles</div></div>
+      <div class="badge"><div class="be">🔧</div><div class="bt">Fonctions</div></div>
+      <div class="badge"><div class="be">📋</div><div class="bt">Tableaux</div></div>
+      <div class="badge"><div class="be">🗂️</div><div class="bt">Objets</div></div>
+      <div class="badge"><div class="be">🌐</div><div class="bt">DOM</div></div>
+      <div class="badge"><div class="be">🎯</div><div class="bt">Événements</div></div>
+      <div class="badge"><div class="be">🚀</div><div class="bt">Projet Final</div></div>
+    </div>
+
+    <div style="background:var(--s2);border:1px solid rgba(247,223,30,.15);border-radius:14px;padding:28px;max-width:600px;margin:0 auto 32px;text-align:left">
+      <h3 style="font-family:var(--head);font-size:1.3rem;color:var(--js);margin-bottom:14px;letter-spacing:.5px">📋 CE QUE TU SAIS MAINTENANT</h3>
+      <div style="display:grid;gap:8px;font-size:.82rem;color:var(--muted)">
+        <div>✅ Déclarer variables avec <code class="ic">const</code>/<code class="ic">let</code> et comprendre la portée</div>
+        <div>✅ Utiliser les 7 types de données et éviter les pièges (== vs ===)</div>
+        <div>✅ Écrire des conditions lisibles et comprendre truthy/falsy</div>
+        <div>✅ Boucler avec for, while, forEach, for...of</div>
+        <div>✅ Créer des fonctions (déclaration, expression, arrow)</div>
+        <div>✅ Manipuler des tableaux avec map, filter, find, reduce</div>
+        <div>✅ Créer et utiliser des objets et le destructuring</div>
+        <div>✅ Sélectionner et modifier des éléments HTML via le DOM</div>
+        <div>✅ Écouter et gérer des événements</div>
+        <div>✅ Construire une application complète de A à Z</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.15);border-radius:12px;padding:20px;max-width:600px;margin:0 auto">
+      <div style="font-weight:700;color:var(--green);margin-bottom:8px;font-size:.9rem">🎯 POUR TON PROJET FINAL</div>
+      <div style="font-size:.82rem;color:var(--muted);line-height:1.8">
+        Utilise ces éléments ensemble : <br>
+        <strong style="color:var(--text)">Variables + Fonctions + Tableaux/Objets + DOM + Événements</strong><br><br>
+        Structure recommandée :<br>
+        1. Données (variables, tableaux d'objets)<br>
+        2. Fonctions métier (logique)<br>
+        3. Fonctions DOM (affichage)<br>
+        4. Événements (interactions)
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+      <button class="b-back" onclick="goTo(10)">← Événements</button>
+      <button class="hero-cta" onclick="goTo(0)">↩ Revoir depuis le début</button>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+</div>
+
+<script>
+// ===== STATE =====
+let cur = 0;
+const TOTAL = 11;
+const done = new Set();
+let xp = 0;
+
+const sectionNames = ['INTRO','BASES','VARIABLES','OPÉRATEURS','CONDITIONS','BOUCLES','FONCTIONS','TABLEAUX','OBJETS','DOM','ÉVÉNEMENTS','PROJET'];
+
+function goTo(n) {
+  document.getElementById('sec-'+cur).classList.remove('active');
+  document.getElementById('nav-'+cur).classList.remove('active');
+  if (cur > 0 && !done.has(cur)) {
+    done.add(cur);
+    gainXP(50);
+    updateNav();
+  }
+  cur = n;
+  document.getElementById('sec-'+n).classList.add('active');
+  document.getElementById('nav-'+n).classList.add('active');
+  updateProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (n === 10) initEvDemo();
+  if (n === 11) initTodoDemo();
+}
+
+function gainXP(amt) {
+  xp += amt;
+  const el = document.getElementById('xpCount');
+  el.textContent = xp;
+  el.classList.add('pop-anim');
+  setTimeout(() => el.classList.remove('pop-anim'), 300);
+}
+
+function updateNav() {
+  for (let i=1;i<=11;i++){
+    const el=document.getElementById('nav-'+i);
+    if(done.has(i) && !el.querySelector('.ni-check')){
+      el.classList.add('done');
+      const c=document.createElement('span');
+      c.className='ni-check';c.textContent='✓';
+      el.appendChild(c);
+    }
+  }
+}
+
+function updateProg() {
+  const pct = (done.size / 11) * 100;
+  document.getElementById('hFill').style.width = pct + '%';
+  document.getElementById('hMod').textContent = `Module ${cur}/${TOTAL}`;
+  document.getElementById('hXp').textContent = xp + ' XP';
+}
+
+// ===== CODE RUNNER =====
+function run(id) {
+  const code = document.getElementById(id).value;
+  const outEl = document.getElementById('out-'+id);
+  const logs = [];
+  const orig = console.log;
+  const origWarn = console.warn;
+  const origErr = console.error;
+
+  console.log = (...a) => logs.push({t:'log', v:a.map(x=>typeof x==='object'?JSON.stringify(x,null,0):String(x)).join(' ')});
+  console.warn = (...a) => logs.push({t:'warn', v:a.map(x=>String(x)).join(' ')});
+  console.error = (...a) => logs.push({t:'err', v:a.map(x=>String(x)).join(' ')});
+
+  try {
+    eval(code);
+    console.log = orig; console.warn = origWarn; console.error = origErr;
+    outEl.innerHTML = '<div class="op-lbl">Console</div>' +
+      logs.map(l => `<div class="ol"><span class="ol-pre ${l.t==='warn'?'ol-warn':l.t==='err'?'ol-err':''}">${l.t==='warn'?'⚠':'l.t===\'err\'?\'✗\':'}›</span><span class="${l.t==='err'?'ol-err':l.t==='warn'?'ol-warn':''}">${esc(l.v)}</span></div>`).join('');
+    if (!done.has(cur+'_run')) { done.add(cur+'_run'); gainXP(10); }
+  } catch(e) {
+    console.log = orig; console.warn = origWarn; console.error = origErr;
+    outEl.innerHTML = `<div class="op-lbl">Console</div><div class="ol"><span class="ol-err">✗</span><span class="ol-err">${esc(e.message)}</span></div>`;
+  }
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ===== QUIZ =====
+function chk(qid, el, ok) {
+  el.parentElement.querySelectorAll('.qo').forEach(o => o.style.pointerEvents='none');
+  el.classList.add(ok?'ok':'nok');
+  const fb = document.getElementById(qid+'-fb');
+  fb.className = 'qfb show '+(ok?'ok':'nok');
+  fb.textContent = ok ? '✅ Parfait ! +25 XP — Tu as compris.' : '❌ Pas tout à fait — la bonne réponse est en vert.';
+  if (ok && !done.has(qid)) { done.add(qid); gainXP(25); }
+  if (!ok) {
+    el.parentElement.querySelectorAll('.qo').forEach(o => {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes(',this,true')) o.classList.add('ok');
+    });
+  }
+}
+
+// ===== DOM DEMO =====
+let addCount = 0;
+function domDemo(action) {
+  const titre = document.getElementById('demo-titre');
+  const texte = document.getElementById('demo-texte');
+  const zone = document.getElementById('demo-zone');
+  const titres = ['Coach Mbengue — JS Academy','JavaScript c\'est magique !','Tu es un développeur maintenant !'];
+  if (action === 'texte') {
+    titre.textContent = titres[addCount % titres.length]; addCount++;
+  } else if (action === 'couleur') {
+    const cols = ['var(--js)','var(--cyan)','var(--green)','var(--purple)','var(--orange)'];
+    titre.style.color = cols[addCount % cols.length]; addCount++;
+  } else if (action === 'element') {
+    const p = document.createElement('div');
+    p.style.cssText='background:rgba(247,223,30,.08);border:1px solid rgba(247,223,30,.2);border-radius:6px;padding:8px 12px;font-family:var(--mono);font-size:.75rem;color:var(--js);margin-top:6px';
+    p.textContent = `✅ Élément créé par JS à ${new Date().toLocaleTimeString()}`;
+    zone.appendChild(p);
+  } else if (action === 'style') {
+    titre.style.cssText += 'font-style:italic;text-shadow:0 0 20px currentColor;';
+    texte.textContent = 'Style modifié via element.style.property !';
+  } else {
+    titre.style.cssText = '';
+    titre.textContent = 'Coach Mbengue — JS Academy';
+    titre.style.color = 'var(--js)';
+    texte.textContent = 'Cliquez les boutons pour modifier ce contenu avec JavaScript !';
+    zone.innerHTML = '';
+  }
+}
+
+function domClick(el, name) {
+  document.querySelectorAll('.dom-node').forEach(n => n.classList.remove('dom-hi'));
+  el.classList.add('dom-hi');
+  const infos = {
+    document:'document → la racine, le point d\'entrée de tout le DOM',
+    html:'&lt;html&gt; → contient toute la page',
+    head:'&lt;head&gt; → méta-données : title, styles, scripts',
+    body:'&lt;body&gt; → tout ce qui est VISIBLE sur la page',
+    h1:'h1#titre → un titre avec id="titre". Accès: getElementById("titre")',
+    div:'div.container → un div avec class="container". Accès: querySelector(".container")',
+    btn:'button#monBtn → un bouton. Accès: getElementById("monBtn")'
+  };
+  const info = document.getElementById('domInfo');
+  info.style.display = 'block';
+  info.textContent = infos[name] || name;
+}
+
+// ===== EVENTS DEMO =====
+function initEvDemo() {
+  const btn1 = document.getElementById('evBtn1');
+  const input = document.getElementById('evInput');
+  if (!btn1 || btn1._init) return;
+  btn1._init = true;
+  let clickCount = 0;
+  btn1.addEventListener('click', () => {
+    clickCount++;
+    evLog(`🖱️ Clic n°${clickCount} sur le bouton !`);
+    btn1.style.transform = 'scale(0.95)';
+    setTimeout(() => btn1.style.transform = '', 100);
+  });
+  input.addEventListener('input', e => {
+    const n = e.target.value.length;
+    document.getElementById('evCounter').textContent = n + ' caractères';
+    evLog(`⌨️ Input: "${e.target.value}" (${n} car.)`);
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') evLog('↵ Touche Entrée pressée !');
+  });
+  input.addEventListener('focus', () => evLog('🎯 Input a reçu le focus'));
+  input.addEventListener('blur', () => evLog('👋 Input a perdu le focus'));
+}
+
+function evLog(msg) {
+  const log = document.getElementById('evLog');
+  const div = document.createElement('div');
+  div.style.cssText = 'border-bottom:1px solid rgba(255,255,255,.05);padding:3px 0;';
+  div.textContent = msg;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+// ===== TODO APP =====
+let todos = [], filtre = 'all', nextId = 1;
+
+function initTodoDemo() {
+  if (todos.length === 0) {
+    addTodo('Comprendre les variables JS');
+    addTodo('Maîtriser les fonctions');
+    addTodo('Pratiquer le DOM');
+    todos[0].done = true;
+    renderTodos();
+  }
+}
+
+function addTodo() {
+  const input = document.getElementById('todoInput');
+  const val = input ? input.value.trim() : '';
+  if (!val) return;
+  todos.push({ id: nextId++, texte: val, done: false });
+  input.value = '';
+  renderTodos();
+}
+
+function toggleTodo(id) {
+  const t = todos.find(t => t.id === id);
+  if (t) { t.done = !t.done; renderTodos(); }
+}
+
+function deleteTodo(id) {
+  todos = todos.filter(t => t.id !== id);
+  renderTodos();
+}
+
+function filterTodo(f) {
+  filtre = f;
+  ['fAll','fActive','fDone'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active-filter');
+  });
+  const map = {all:'fAll',active:'fActive',done:'fDone'};
+  const el = document.getElementById(map[f]);
+  if (el) el.classList.add('active-filter');
+  renderTodos();
+}
+
+function renderTodos() {
+  const list = document.getElementById('todoList');
+  const empty = document.getElementById('todoEmpty');
+  const count = document.getElementById('todoCount');
+  if (!list) return;
+
+  let filtered = todos;
+  if (filtre === 'active') filtered = todos.filter(t => !t.done);
+  if (filtre === 'done') filtered = todos.filter(t => t.done);
+
+  list.innerHTML = '';
+
+  if (filtered.length === 0) {
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    filtered.forEach(t => {
+      const item = document.createElement('div');
+      item.className = 'todo-item' + (t.done ? ' done-item' : '');
+      const cb = document.createElement('div');
+      cb.className = 'todo-cb' + (t.done ? ' checked' : '');
+      cb.onclick = () => toggleTodo(t.id);
+      if (t.done) cb.textContent = '✓';
+      const txt = document.createElement('span');
+      txt.className = 'todo-txt' + (t.done ? ' done-txt' : '');
+      txt.textContent = t.texte;
+      const del = document.createElement('button');
+      del.className = 'todo-del';
+      del.textContent = '✕';
+      del.onclick = () => deleteTodo(t.id);
+      item.appendChild(cb); item.appendChild(txt); item.appendChild(del);
+      list.appendChild(item);
+    });
+  }
+
+  const restantes = todos.filter(t => !t.done).length;
+  if (count) count.textContent = `${todos.length} tâche(s) | ${restantes} restante(s)`;
+
+  // Add enter key
+  const input = document.getElementById('todoInput');
+  if (input && !input._todoInit) {
+    input._todoInit = true;
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+  }
+}
+
+// ===== KEYBOARD SHORTCUTS =====
+document.querySelectorAll('.cta').forEach(ta => {
+  ta.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); run(ta.id); }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const s = ta.selectionStart;
+      ta.value = ta.value.substring(0, s) + '  ' + ta.value.substring(ta.selectionEnd);
+      ta.selectionStart = ta.selectionEnd = s + 2;
+    }
+  });
+});
+
+// Run output fix for nested quotes
+function run(id) {
+  const code = document.getElementById(id).value;
+  const outEl = document.getElementById('out-'+id);
+  const logs = [];
+  const orig = console.log;
+  const origW = console.warn;
+
+  console.log = (...a) => logs.push({t:'l', v:a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')});
+  console.warn = (...a) => logs.push({t:'w', v:a.join(' ')});
+
+  try {
+    eval(code);
+    console.log = orig; console.warn = origW;
+    outEl.innerHTML = '<div class="op-lbl">Console</div>' +
+      (logs.length ? logs.map(l=>`<div class="ol ${l.t==='w'?'ol-warn':''}"><span class="ol-pre">${l.t==='w'?'⚠':'›'}</span> ${esc(l.v)}</div>`).join('') : '<div style="color:var(--muted);font-size:.75rem">Aucune sortie</div>');
+    if (!done.has('run_'+cur)) { done.add('run_'+cur); gainXP(10); }
+  } catch(e) {
+    console.log = orig; console.warn = origW;
+    outEl.innerHTML = `<div class="op-lbl">Console</div><div class="ol ol-err"><span class="ol-pre">✗</span> <span>${esc(e.message)}</span></div>`;
+  }
+}
+</script>
+</body>
+</html>
